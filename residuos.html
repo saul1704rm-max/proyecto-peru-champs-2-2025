@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Conciencia — Residuos y Tú</title>
+<meta name="description" content="Página de concientización sobre residuos: reducción, reciclaje, consecuencias y microacciones para cuidarnos y al planeta." />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff3e0;--card:#ffffff;--text:#3e2723;--muted:#5d4037;
+  --accent:#ff7043;--accent-dark:#d84315;--accent-blue:#f4511e;
+  --glass: rgba(255,255,255,0.7);--maxw:1200px;--radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#3e2723;--card:#4e342e;--text:#fff3e0;--muted:#bcaaa4;--glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box} html,body{height:100%} body{
+  margin:0;font-family:'Poppins',system-ui,Arial; background:linear-gradient(180deg,var(--bg),#ffccbc 70%); color:var(--text);
+  line-height:1.45; transition:background .3s,color .3s; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:20px;}
+header.site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:sticky;top:0;backdrop-filter: blur(6px);z-index:100;background:var(--bg);}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 8px 24px rgba(255,112,67,0.12)}
+.brand h1{font-size:1.1rem;margin:0}
+.nav {display:flex;gap:12px;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+.nav a:hover{background:var(--glass);color:var(--text)}
+.theme-toggle{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:10px;cursor:pointer;font-weight:700}
+[data-theme="dark"] .theme-toggle{border:1px solid rgba(255,255,255,0.04)}
+.hero{display:grid;grid-template-columns:1fr 420px;gap:26px;align-items:center;padding:28px 0}
+.hero .copy h2{font-size:2.2rem;margin:0 0 12px}
+.hero .copy p{color:var(--muted);margin:0 0 18px;font-size:1.05rem}
+.cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:999px;border:none;cursor:pointer;font-weight:700;box-shadow:0 8px 20px rgba(255,112,67,0.12);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(255,112,67,0.18);}
+.btn.secondary{background:transparent;color:var(--accent-dark);border:2px solid var(--accent-dark)}
+.visual{border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,0.08)}
+.visual img{display:block;width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 20px rgba(16,24,40,0.05);border:1px solid rgba(0,0,0,0.04);transition:transform .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,0.12);}
+[data-theme="dark"] .card{box-shadow:0 6px 18px rgba(0,0,0,0.12);border:1px solid rgba(255,255,255,0.03)}
+.stat-num{font-size:1.6rem;font-weight:800;color:var(--accent-dark)}
+.muted{color:var(--muted);font-size:.95rem}
+.hidden{opacity:0;transform:translateY(12px);transition:opacity .45s, transform .45s}
+.reveal{opacity:1;transform:none}
+.actions-list{display:flex;flex-direction:column;gap:10px}
+.action-item{display:flex;gap:12px;align-items:flex-start}
+.dot{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.timeline{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.timeline .item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(90deg,#fff3e0,#ffccbc);border:1px solid rgba(0,0,0,0.03)}
+[data-theme="dark"] .timeline .item{background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.03))}
+.bar{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-blue));flex:1;margin-left:12px;margin-right:12px}
+footer{margin-top:28px;padding:22px;border-radius:12px;background:linear-gradient(90deg,var(--accent-dark),var(--accent));color:#fff;text-align:center}
+@media(max-width:900px){ .hero{grid-template-columns:1fr} }
+@media(max-width:520px){ .brand h1{display:none} .nav{display:none} .hero{gap:12px} .visual{height:220px} }
+</style>
+</head>
+<body>
+
+<header class="wrap site-header">
+  <div class="brand">
+    <div class="logo">R</div>
+    <div><h1>Conciencia — Residuos y Tú</h1><div style="font-size:.83rem;color:var(--muted)">Aprende a reducir y reciclar</div></div>
+  </div>
+  <nav class="nav">
+    <a href="#problema">Problema</a>
+    <a href="#acciones">Acciones</a>
+    <a href="#impacto">Impacto</a>
+    <a href="#curiosidades">Curiosidades</a>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="copy">
+    <h2>Reduce, Reutiliza, Recicla</h2>
+    <p>Cada acción cuenta. Descubre cómo puedes reducir la contaminación y proteger el planeta.</p>
+    <div class="cta-row">
+      <button class="btn" onclick="document.getElementById('acciones').scrollIntoView({behavior:'smooth'})">Ver acciones</button>
+      <button class="btn secondary" onclick="document.getElementById('impacto').scrollIntoView({behavior:'smooth'})">Calcula tu impacto</button>
+    </div>
+    <div class="grid">
+      <div class="card hidden" data-reveal>
+        <div class="muted">Residuos diarios promedio</div>
+        <div class="stat-num" data-target="1.2">0</div>
+        <div class="muted">Kg por persona</div>
+      </div>
+      <div class="card hidden" data-reveal>
+        <div class="muted">Residuos reciclables</div>
+        <div class="stat-num" data-target="0.45">0</div>
+        <div class="muted">Kg reciclados por acción</div>
+      </div>
+      <div class="card hidden" data-reveal>
+        <div class="muted">Número de microacciones</div>
+        <div class="stat-num" data-target="12">0</div>
+        <div class="muted">Pequeñas acciones de gran impacto</div>
+      </div>
+    </div>
+  </div>
+  <aside class="visual">
+    <img src="https://images.unsplash.com/photo-1598928506313-5d4ee9f5b3ef?auto=format&fit=crop&w=1400&q=60" alt="Residuos y reciclaje" loading="lazy">
+  </aside>
+</section>
+
+<section id="problema" style="margin-top:18px">
+  <h2>El problema de los residuos</h2>
+  <div class="grid">
+    <div class="card hidden" data-reveal>
+      <h4>Contaminación</h4>
+      <p class="muted">Millones de toneladas de residuos terminan en vertederos y ríos cada año.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Impacto en fauna</h4>
+      <p class="muted">Animales marinos y terrestres sufren al ingerir o enredarse en basura.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Uso de recursos</h4>
+      <p class="muted">El exceso de residuos implica más energía y materias primas para producir objetos nuevos.</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="item"><strong>Reciclaje mundial</strong><div class="bar" style="width:20%"></div><span>≈20% de residuos reciclados</span></div>
+    <div class="item"><strong>Desechos plásticos</strong><div class="bar" style="width:30%"></div><span>≈30% de residuos sólidos</span></div>
+    <div class="item"><strong>Proyecciones 2030</strong><div class="bar" style="width:60%"></div><span>Aumento de residuos si no se actúa</span></div>
+  </div>
+</section>
+
+<section id="acciones" style="margin-top:18px">
+  <h2>Microacciones efectivas</h2>
+  <div class="grid">
+    <div class="card hidden" data-reveal>
+      <h4>Reducir consumo</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">1</div><div>Compra solo lo necesario</div></div>
+        <div class="action-item"><div class="dot">2</div><div>Evita productos de un solo uso</div></div>
+      </div>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Reutilizar</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">3</div><div>Usa envases y bolsas reutilizables</div></div>
+        <div class="action-item"><div class="dot">4</div><div>Repara objetos antes de desecharlos</div></div>
+      </div>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Reciclar</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">5</div><div>Separa plásticos, papel y metales</div></div>
+        <div class="action-item"><div class="dot">6</div><div>Lleva residuos a puntos de reciclaje</div></div>
+      </div>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Conciencia social</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">7</div><div>Promueve hábitos sostenibles en tu comunidad</div></div>
+        <div class="action-item"><div class="dot">8</div><div>Participa en campañas de limpieza</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impacto" style="margin-top:18px;padding-bottom:12px">
+  <h2>Calcula tu impacto</h2>
+  <div class="card" style="margin-top:12px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+    <div class="calc-wrap" role="form" aria-label="Calculadora de impacto">
+      <label for="r_week" class="muted">Kg de residuos reciclados por semana</label>
+      <input id="r_week" type="number" min="0" value="0" aria-describedby="calcHelp" />
+      <button class="btn" id="calcBtn">Calcular</button>
+      <div id="calcResult" class="result muted" aria-live="polite"></div>
+    </div>
+    <div id="calcHelp" class="muted">Estimación: 1 acción ≈ 0.5 Kg de residuos reciclados.</div>
+  </div>
+</section>
+
+<section id="curiosidades" style="margin-top:18px">
+  <h2>Curiosidades sobre residuos</h2>
+  <div class="grid">
+    <div class="card hidden" data-reveal>
+      <h4>Hecho 1</h4>
+      <p class="muted">Cada año se generan más de 2 mil millones de toneladas de residuos sólidos en el mundo.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Hecho 2</h4>
+      <p class="muted">El plástico tarda hasta 400 años en degradarse.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Hecho 3</h4>
+      <p class="muted">Reciclar una tonelada de papel salva aproximadamente 17 árboles.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Hecho 4</h4>
+      <p class="muted">Solo el 9% de todo el plástico producido se recicla efectivamente.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <div style="max-width:var(--maxw);margin:0 auto;padding:18px;border-radius:10px;background:linear-gradient(90deg,var(--accent-dark),var(--accent));color:white;text-align:center">
+    <div style="font-weight:700;font-size:1.05rem">Conciencia — Residuos y Tú</div>
+    <div style="margin-top:6px">“Conciencia hoy, futuro mañana”</div>
+    <div style="margin-top:10px" class="muted" aria-hidden="true">© 2025 — Página informativa y educativa</div>
+  </div>
+</footer>
+
+<script>
+// tema oscuro
+const themeToggle=document.getElementById('themeToggle');
+themeToggle.addEventListener('click',()=>{
+  const cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+  const next=cur==='dark'?'light':'dark';
+  if(next==='dark')document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+  themeToggle.textContent=next==='dark'?'☀️':'🌙';
+});
+// revelar elementos al scroll
+document.querySelectorAll('[data-reveal]').forEach(el=>{
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('reveal'); e.target.classList.remove('hidden');}
+    });
+  },{threshold:0.1});
+  obs.observe(el);
+});
+// contador de estadísticas
+document.querySelectorAll('[data-target]').forEach(el=>{
+  const target=Number(el.dataset.target)||0;
+  let cur=0;
+  const step=Math.max(1,Math.round(target/80));
+  const id=setInterval(()=>{
+    cur+=step;
+    if(cur>=target){el.textContent=Intl.NumberFormat().format(target);clearInterval(id);}
+    else el.textContent=Intl.NumberFormat().format(cur);
+  },18);
+});
+// calculadora
+document.getElementById('calcBtn').addEventListener('click',()=>{
+  const kg=Math.max(0,Number(document.getElementById('r_week').value||0))*0.5*52;
+  document.getElementById('calcResult').textContent=`Ahorro anual aproximado: ${Intl.NumberFormat().format(kg.toFixed(2))} Kg de residuos`;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Conciencia — Reciclaje y Tú</title>
+  <meta name="description" content="Guía práctica de reciclaje: qué reciclar, cómo separar y por qué la economía circular nos beneficia a todos." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fbfcfd;
+      --card: #ffffff;
+      --text: #0f1720;
+      --muted: #55606a;
+      --accent: #f4a261;
+      --accent-dark: #e07a3f;
+      --accent-blue: #0b63b8;
+      --glass: rgba(255,255,255,0.7);
+      --maxw: 1100px;
+      --radius: 12px;
+    }
+    [data-theme="dark"]{
+      --bg:#071019;
+      --card:#081221;
+      --text:#e6eef4;
+      --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:'Poppins',system-ui,Arial; background:linear-gradient(180deg,var(--bg),#fff7ed 70%); color:var(--text);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45; transition:background .2s,color .2s;
+    }
+
+    /* Container */
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:20px;}
+
+    /* Header */
+    header.site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:sticky;top:0;backdrop-filter: blur(6px);z-index:100}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:56px;height:56px;border-radius:10px;flex:0 0 56px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 8px 24px rgba(224,122,63,0.12)
+    }
+    .brand h1{font-size:1.05rem;margin:0}
+    .nav {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+    .nav a:hover{background:var(--glass);color:var(--text)}
+    .theme-toggle{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:10px;cursor:pointer;font-weight:700}
+    [data-theme="dark"] .theme-toggle{border:1px solid rgba(255,255,255,0.04)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:26px;align-items:center;padding:28px 0}
+    .hero .copy h2{font-size:2rem;margin:0 0 12px}
+    .hero .copy p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:999px;border:none;cursor:pointer;font-weight:700;box-shadow:0 8px 20px rgba(224,122,63,0.12)}
+    .btn.secondary{background:transparent;color:var(--accent-dark);border:2px solid var(--accent-dark)}
+    .visual{border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 40px rgba(10,30,40,0.08)}
+    .visual img{display:block;width:100%;height:100%;object-fit:cover}
+
+    /* cards grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 20px rgba(16,24,40,0.05);border:1px solid rgba(0,0,0,0.04)}
+    [data-theme="dark"] .card{box-shadow:0 6px 18px rgba(0,0,0,0.12);border:1px solid rgba(255,255,255,0.03)}
+
+    .stat-num{font-size:1.6rem;font-weight:800;color:var(--accent-dark)}
+    .muted{color:var(--muted);font-size:.95rem}
+
+    /* degradacion timeline */
+    .timeline{display:flex;flex-direction:column;gap:10px}
+    .timeline .item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(90deg,#fff,#fff7ed);border:1px solid rgba(0,0,0,0.03)}
+    [data-theme="dark"] .timeline .item{background:linear-gradient(90deg,rgba(255,255,255,0.01),rgba(255,255,255,0.02))}
+    .bar{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-blue));flex:1;margin-left:12px;margin-right:12px}
+
+    /* consequences */
+    .threecol{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media(max-width:900px){ .hero{grid-template-columns:1fr} .threecol{grid-template-columns:1fr} }
+
+    /* microacciones list */
+    .actions-list{display:flex;flex-direction:column;gap:10px}
+    .action-item{display:flex;gap:12px;align-items:flex-start}
+    .action-item .dot{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* curiosidades cards (flip-like) */
+    .fact{cursor:pointer;transition:transform .18s,box-shadow .18s}
+    .fact:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(10,30,40,0.08)}
+
+    /* calculadora */
+    .calc-wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .calc-wrap input{padding:10px;border-radius:8px;border:1px solid #e6eef4;width:140px}
+    .result{font-weight:800;color:var(--accent-dark)}
+
+    /* footer */
+    footer{margin-top:28px;padding:22px;border-radius:12px;background:linear-gradient(90deg,var(--accent-dark),var(--accent));color:#fff;text-align:center}
+
+    /* small helpers & animations */
+    .hidden{opacity:0;transform:translateY(8px);transition:opacity .45s, transform .45s}
+    .reveal{opacity:1;transform:none}
+    .center{display:flex;align-items:center;justify-content:center}
+    .share-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+    .chip{display:inline-block;padding:.25rem .6rem;border-radius:999px;background:rgba(0,0,0,0.04);font-weight:700;color:var(--accent-dark)}
+    @media(max-width:520px){ .brand h1{display:none} .nav{display:none} .hero{gap:12px} .visual{height:220px} }
+  </style>
+</head>
+<body>
+
+  <header class="wrap site-header" role="banner" aria-label="Barra superior">
+    <div class="brand" aria-hidden="false">
+      <div class="logo" aria-hidden="true">R</div>
+      <div>
+        <h1>Conciencia — Reciclaje y Tú</h1>
+        <div style="font-size:.83rem;color:var(--muted)">Separación, reciclaje y economía circular</div>
+      </div>
+    </div>
+
+    <nav class="nav" role="navigation" aria-label="Enlaces principales">
+      <a href="index.html">Inicio</a>
+      <a href="reciclaje.html">Reciclaje</a>
+      <a href="basura.html">Basura</a>
+      <a href="bosques.html">Bosques</a>
+      <a href="agua.html">Agua</a>
+      <a href="energia.html">Energía</a>
+      <a href="aire.html">Aire</a>
+      <a href="mar.html">Océanos</a>
+      <a href="alimentacion.html">Alimentación</a>
+      <button class="theme-toggle" id="themeToggle" aria-pressed="false" title="Cambiar tema">🌙</button>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="copy">
+        <h2 id="heroTitle">Reciclar hoy para un mañana circular</h2>
+        <p>El reciclaje convierte residuos en recursos. Aquí te explicamos cómo separar, qué se puede reciclar y cómo contribuir a una economía circular.</p>
+
+        <div class="cta-row">
+          <button class="btn" onclick="document.getElementById('problema').scrollIntoView({behavior:'smooth'})">Saber más</button>
+          <button class="btn secondary" onclick="document.getElementById('acciones').scrollIntoView({behavior:'smooth'})">Guía rápida</button>
+        </div>
+
+        <div style="margin-top:16px" class="grid">
+          <div class="card hidden" data-reveal>
+            <div class="muted">Material reciclable - ejemplo local</div>
+            <div class="stat-num" data-target="65">0</div>
+            <div class="muted">% de materiales potencialmente reciclables</div>
+          </div>
+          <div class="card hidden" data-reveal>
+            <div class="muted">Veces que se puede reciclar</div>
+            <div class="stat-num" data-target="7">0</div>
+            <div class="muted">Ejemplo: aluminio y vidrio muchas veces</div>
+          </div>
+          <div class="card hidden" data-reveal>
+            <div class="muted">Microacción</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--accent-dark)">Separa en casa</div>
+            <div class="muted">Pequeñas rutinas, gran efecto</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="visual" aria-hidden="false" role="img" aria-label="Imagen reciclaje">
+        <img src="https://images.unsplash.com/photo-1581579186301-4e6c3e6a9bdc?auto=format&fit=crop&w=1400&q=60" alt="Contenedores de reciclaje" loading="lazy">
+      </aside>
+    </section>
+
+    <!-- EL PROBLEMA -->
+    <section id="problema" style="padding-top:12px" aria-labelledby="probTitle">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <h2 id="probTitle">¿Por qué reciclar?</h2>
+        <div class="chip">Información práctica</div>
+      </div>
+
+      <div class="grid" style="margin-top:12px">
+        <article class="card hidden" data-reveal>
+          <h3>Desperdicio vs recurso</h3>
+          <p class="muted">Muchos productos tienen valor después de su uso: plástico, vidrio, cartón, aluminio y algunos metales pueden reincorporarse al ciclo productivo.</p>
+        </article>
+
+        <article class="card hidden" data-reveal>
+          <h3>Beneficios económicos</h3>
+          <p class="muted">El reciclaje reduce costos de extracción de materias primas y crea empleos en la cadena de recolección y procesamiento.</p>
+        </article>
+
+        <article class="card hidden" data-reveal>
+          <h3>Calidad del reciclaje</h3>
+          <div class="timeline" aria-hidden="false">
+            <div class="item"><strong>Limpio y seco</strong><div class="bar" style="width:80%"></div><span class="muted" style="min-width:120px;text-align:right">Mejor calidad</span></div>
+            <div class="item"><strong>Separación</strong><div class="bar" style="width:70%"></div><span class="muted" style="min-width:120px;text-align:right">Orgánico / reciclable</span></div>
+            <div class="item"><strong>Evitar contaminación</strong><div class="bar" style="width:50%"></div><span class="muted" style="min-width:120px;text-align:right">Una botella sucia puede contaminar todo</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONSECUENCIAS -->
+    <section id="consecuencias" aria-labelledby="consTitle" style="margin-top:18px">
+      <h2 id="consTitle">Conexión con otros temas</h2>
+      <p class="muted" style="max-width:760px">El reciclaje impacta en basura, océanos, clima y economía local. Separar bien multiplica beneficios.</p>
+
+      <div class="threecol" style="margin-top:12px">
+        <div class="card hidden" data-reveal>
+          <h4>Ambiente</h4>
+          <p class="muted">Menos extracción, menos contaminación y conservación de recursos naturales.</p>
+        </div>
+        <div class="card hidden" data-reveal>
+          <h4>Social</h4>
+          <p class="muted">Empleos en reciclaje y conciencia ciudadana fortalecida.</p>
+        </div>
+        <div class="card hidden" data-reveal>
+          <h4>Economía</h4>
+          <p class="muted">Material reciclado reduce costos de producción y dependencia de importaciones.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUE HACER -->
+    <section id="acciones" aria-labelledby="actTitle" style="margin-top:18px">
+      <h2 id="actTitle">Cómo reciclar correctamente</h2>
+      <p class="muted" style="max-width:760px">Consejos prácticos para que tus residuos sean valorizables por los centros de acopio y reciclaje.</p>
+
+      <div class="grid" style="margin-top:12px">
+        <div class="card hidden" data-reveal>
+          <h4>Plástico</h4>
+          <div class="actions-list">
+            <div class="action-item"><div class="dot">1</div><div><strong>Enjuaga envases</strong><div class="muted">Quita residuos de alimentos antes de reciclar.</div></div></div>
+            <div class="action-item"><div class="dot">2</div><div><strong>Separa por tipo</strong><div class="muted">PET, HDPE y otros. Consulta tu centro local.</div></div></div>
+          </div>
+        </div>
+
+        <div class="card hidden" data-reveal>
+          <h4>Vidrio y metal</h4>
+          <div class="actions-list">
+            <div class="action-item"><div class="dot">3</div><div><strong>Recoge tapas y enjuaga</strong><div class="muted">El vidrio es recuperable indefinidamente.</div></div></div>
+            <div class="action-item"><div class="dot">4</div><div><strong>Evita mezclar</strong><div class="muted">No mezcles vidrio con cerámica o espejos.</div></div></div>
+          </div>
+        </div>
+
+        <div class="card hidden" data-reveal>
+          <h4>Orgánicos</h4>
+          <div class="actions-list">
+            <div class="action-item"><div class="dot">5</div><div><strong>Composta en casa</strong><div class="muted">Reduce rechazo y obtiene abono para plantas.</div></div></div>
+            <div class="action-item"><div class="dot">6</div><div><strong>No arrojes residuos al reciclaje seco</strong><div class="muted">La contaminación reduce la viabilidad del material.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATOS CURIOSOS -->
+    <section id="curiosidades" aria-labelledby="curTitle" style="margin-top:18px">
+      <h2 id="curTitle">¿Sabías que...?</h2>
+      <div class="grid" style="margin-top:12px">
+        <div class="card fact hidden" data-reveal tabindex="0" role="button" aria-pressed="false">
+          <strong>El aluminio es valioso</strong>
+          <p class="muted">Reciclar una lata evita extraer nueva bauxita y ahorra hasta un 95% de la energía comparado con producirla desde cero.</p>
+        </div>
+        <div class="card fact hidden" data-reveal tabindex="0" role="button" aria-pressed="false">
+          <strong>El vidrio no pierde calidad</strong>
+          <p class="muted">Puede reciclarse infinitas veces sin perder propiedades.</p>
+        </div>
+        <div class="card fact hidden" data-reveal tabindex="0" role="button" aria-pressed="false">
+          <strong>El papel y cartón</strong>
+          <p class="muted">Pueden reciclarse varias veces, pero la fibra se desgasta — apoya plantar árboles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TU IMPACTO - CALCULADORA -->
+    <section id="impacto" aria-labelledby="impTitle" style="margin-top:18px;padding-bottom:12px">
+      <h2 id="impTitle">Calcula tu impacto</h2>
+      <p class="muted" style="max-width:760px">Introduce cuántas botellas y latas recycles por semana para estimar ahorro energético anual (valor ilustrativo).</p>
+
+      <div class="card" style="margin-top:12px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+        <div class="calc-wrap" role="form" aria-label="Calculadora de reciclaje">
+          <label for="rec_week" class="muted">Unidades recicladas por semana</label>
+          <input id="rec_week" type="number" min="0" value="0" aria-describedby="calcHelpRec" />
+          <button class="btn" id="calcBtnRec">Calcular</button>
+          <div id="calcResultRec" class="result muted" aria-live="polite"></div>
+        </div>
+        <div id="calcHelpRec" class="muted">Estimación: 1 unidad reciclada ≈ 0.5 kWh ahorrados en proceso industrial (valor ilustrativo).</div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" style="margin-top:18px">
+      <h2>Testimonios</h2>
+      <div class="grid" style="margin-top:12px">
+        <div class="card hidden" data-reveal><strong>"Empezamos a separar en casa y vendemos el material al acopio local"</strong><p class="muted">— Luis, reciclador</p></div>
+        <div class="card hidden" data-reveal><strong>"La economía circular nos ayuda a ahorrar y crear empleo local"</strong><p class="muted">— Emprendimiento local</p></div>
+        <div class="card hidden" data-reveal><strong>"La escuela tiene puntos de acopio y los estudiantes participan"</strong><p class="muted">— Directora</p></div>
+      </div>
+    </section>
+
+    <!-- INSPIRACION -->
+    <section id="inspiracion" style="margin-top:18px">
+      <h2>Inspiración</h2>
+      <p class="muted">El reciclaje es una oportunidad para repensar consumo y apoyar economía local.</p>
+      <div class="grid" style="margin-top:12px">
+        <div class="card hidden" data-reveal><strong>"Separar es cuidar recursos"</strong><p class="muted">— Mensaje</p></div>
+        <div class="card hidden" data-reveal><strong>"Da nueva vida a lo que ya no usas"</strong><p class="muted">— Mensaje</p></div>
+      </div>
+    </section>
+
+    <!-- SHARE -->
+    <section style="margin-top:18px">
+      <div class="card center">
+        <div style="max-width:720px">
+          <h3>Comparte este mensaje</h3>
+          <p class="muted">Ayuda a difundir prácticas de reciclaje en tu comunidad.</p>
+          <div class="share-row" role="group" aria-label="Compartir en redes">
+            <button class="btn" onclick="share('twitter')">Compartir en Twitter</button>
+            <button class="btn secondary" onclick="share('facebook')">Compartir en Facebook</button>
+            <button class="btn" onclick="copyLink()">Copiar enlace</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap" role="contentinfo">
+    <div style="max-width:var(--maxw);margin:0 auto;padding:18px;border-radius:10px;background:linear-gradient(90deg,var(--accent-dark),var(--accent));color:white;text-align:center">
+      <div style="font-weight:700;font-size:1.05rem">Conciencia — Reciclaje y Tú</div>
+      <div style="margin-top:6px">“Separar hoy, recurso mañana”</div>
+      <div style="margin-top:10px" class="muted" aria-hidden="true">© 2025 — Esta página es informativa y busca educar.</div>
+    </div>
+  </footer>
+
+<script>
+  // THEME
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('conciencia_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if(savedTheme === 'dark') document.documentElement.setAttribute('data-theme','dark');
+  themeToggle.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    if(next === 'dark') document.documentElement.setAttribute('data-theme','dark'); else document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('conciencia_theme', next);
+    themeToggle.setAttribute('aria-pressed', next === 'dark');
+    themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+  });
+  themeToggle.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+
+  // COUNTERS animation (reusable)
+  function animateCounters(){
+    document.querySelectorAll('[data-target]').forEach(el=>{
+      const target = Number(el.dataset.target) || 0;
+      let cur = 0;
+      const step = Math.max(1, Math.round(target / 80));
+      const id = setInterval(()=> {
+        cur += step;
+        if(cur >= target){ el.textContent = Intl.NumberFormat().format(target); clearInterval(id); }
+        else el.textContent = Intl.NumberFormat().format(cur);
+      }, 18);
+    });
+  }
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('reveal');
+        entry.target.classList.remove('hidden');
+        if(entry.target.matches('[data-target]') || entry.target.querySelector('[data-target]')) animateCounters();
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('[data-reveal], .hidden').forEach(el => observer.observe(el));
+
+  // Calculadora reciclaje
+  document.getElementById('calcBtnRec').addEventListener('click', ()=>{
+    const unitsWeek = Math.max(0, Number(document.getElementById('rec_week').value || 0));
+    const weeks = 52;
+    const unitsYear = unitsWeek * weeks;
+    const kwhPerUnit = 0.5; // illustrative
+    const kwhSaved = +(unitsYear * kwhPerUnit).toFixed(0);
+    const resultEl = document.getElementById('calcResultRec');
+    resultEl.textContent = `Año estimado: ${Intl.NumberFormat().format(unitsYear)} unidades → ~${Intl.NumberFormat().format(kwhSaved)} kWh ahorrados`;
+  });
+
+  // Share helpers
+  function share(platform){
+    const url = encodeURIComponent(location.href);
+    const text = encodeURIComponent('Separar hoy es salvar recursos mañana. #Reciclaje #Conciencia');
+    let shareUrl = '';
+    if(platform === 'twitter') shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${text}`;
+    if(platform === 'facebook') shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+    window.open(shareUrl, '_blank', 'noopener');
+  }
+  function copyLink(){
+    navigator.clipboard?.writeText(location.href).then(()=> alert('Enlace copiado al portapapeles'));
+  }
+
+  // Make fact cards keyboard accessible (toggle aria-pressed)
+  document.querySelectorAll('.fact').forEach(card=>{
+    card.addEventListener('click', ()=> toggleFact(card));
+    card.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFact(card); } });
+  });
+  function toggleFact(card){
+    const pressed = card.getAttribute('aria-pressed') === 'true';
+    card.setAttribute('aria-pressed', (!pressed).toString());
+    // small visual feedback
+    card.style.background = !pressed ? 'linear-gradient(90deg,#fff7ed,#fff2e6)' : '';
+  }
+
+  // initial quick reveal for top cards
+  document.querySelectorAll('.card').forEach((c,i)=> setTimeout(()=> c.classList.add('reveal'), 100*i));
+
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conciencia Ambiental — Inicio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Estilos generales */
+    :root {
+      --verde-oscuro: #1b4332;
+      --verde-medio: #2d6a4f;
+      --verde-claro: #74c69d;
+      --verde-suave: #d8f3dc;
+      --blanco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #e9f8ef, #d8f3dc);
+      color: var(--verde-oscuro);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 20px 60px;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px 40px;
+      animation: fadeDown 1.2s ease;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      color: var(--verde-medio);
+      margin-bottom: 10px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      font-size: 1.15rem;
+      color: #40916c;
+      font-weight: 400;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 30px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 30px 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(120deg, rgba(116,198,157,0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--verde-oscuro);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #40624b;
+      line-height: 1.5;
+    }
+
+    .card a {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    footer {
+      margin-top: 80px;
+      padding: 25px 10px;
+      background: var(--verde-medio);
+      color: var(--blanco);
+      text-align: center;
+      width: 100%;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      animation: fadeUp 1.3s ease;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌿 Conciencia Ambiental</h1>
+    <p>Educación, sostenibilidad y acciones que marcan la diferencia.  
+       Descubre cómo cada decisión puede cuidar nuestro planeta.</p>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <a href="cada-gota-cuenta.html">
+        <h2>💧 Cada Gota Cuenta</h2>
+        <p>Aprende a cuidar y valorar el agua, un recurso vital que debemos proteger.</p>
+      </a>
+    </div>
+    <div class="card">
+      <a href="comer-bien-alimentacion.html">
+        <h2>🥦 Comer Bien, Alimentación</h2>
+        <p>Conoce la importancia de una alimentación sostenible para ti y el planeta.</p>
+      </a>
+    </div>
+    <div class="card">
+      <a href="energia.html">
+        <h2>⚡ Energía</h2>
+        <p>Descubre cómo reducir el consumo energético y apostar por energías limpias.</p>
+      </a>
+    </div>
+    <div class="card">
+      <a href="guardianes-verdes-bosques.html">
+        <h2>🌲 Guardianes Verdes: Bosques</h2>
+        <p>Los bosques son los pulmones del mundo. Conoce su importancia ecológica.</p>
+      </a>
+    </div>
+    <div class="card">
+      <a href="no-desaparece-sola-basura.html">
+        <h2>🚮 No Desaparece Sola: Basura</h2>
+        <p>Comprende el impacto de los residuos y cómo podemos reducirlos.</p>
+      </a>
+    </div>
+    <div class="card">
+      <a href="reciclaje.html">
+        <h2>♻️ Reciclaje</h2>
+        <p>Transforma lo que ya no usas en nuevas oportunidades para el planeta.</p>
+      </a>
+    </div>
+    <div class="card">
+      <a href="residuos.html">
+        <h2>🧴 Residuos</h2>
+        <p>Aprende sobre los diferentes tipos de residuos y su correcto manejo.</p>
+      </a>
+    </div>
+    <div class="card">
+      <a href="respira-futuro-aire.html">
+        <h2>🌬️ Respira Futuro: Aire</h2>
+        <p>La calidad del aire depende de nuestras acciones. Respira un futuro limpio.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Conciencia Ambiental · Todos los derechos reservados · 🌎
+  </footer>
+
+</body>
+</html>

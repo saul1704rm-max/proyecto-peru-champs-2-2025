@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guardianes Verdes — Bosques</title>
+  <meta name="description" content="Guardianes Verdes — concientización sobre bosques: deforestación, reforestación, biodiversidad y compromisos ciudadanos." />
+  <style>
+    /* -------------------- VARIABLES / BASE -------------------- */
+    :root{
+      --maxw:1180px;
+      --bg-top:#eaf6ef;
+      --bg-bottom:#d8efe2;
+      --forest-dark:#013220;
+      --forest-mid:#0b5a36;
+      --leaf:#2fa864;
+      --accent:#8dbf87;
+      --muted:#385b4a;
+      --card: rgba(255,255,255,0.98);
+      --glass: rgba(255,255,255,0.9);
+      --radius:14px;
+      --shadow: 0 18px 50px rgba(4,20,10,0.06);
+      --ui-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      --display-font: Georgia, "Times New Roman", serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:var(--ui-font); color:var(--forest-dark);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      background: linear-gradient(180deg,var(--bg-top) 0%, var(--bg-bottom) 100%);
+      line-height:1.45;
+    }
+    a{color:var(--forest-mid)}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--maxw); margin:0 auto; padding:clamp(12px,2.2vw,22px);}
+
+    /* -------------------- HEADER -------------------- */
+    header{
+      position:sticky; top:12px; z-index:140; margin:12px; border-radius:12px; padding:12px 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.96));
+      box-shadow:var(--shadow); display:flex; justify-content:space-between; gap:12px; align-items:center;
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{
+      width:64px; height:64px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(180deg,#f6fff6,#e7f9ea); font-weight:900; color:var(--forest-mid); font-size:22px;
+      box-shadow:0 8px 26px rgba(13,70,46,0.04);
+    }
+    nav ul{display:flex; gap:8px; margin:0; padding:0; list-style:none; align-items:center}
+    nav a{padding:8px 10px; border-radius:8px; text-decoration:none; font-weight:800; color:var(--forest-mid)}
+    nav a:hover{background:rgba(11,90,54,0.06)}
+    .controls{display:flex; gap:10px; align-items:center}
+    .lang-btn{padding:6px 10px; border-radius:8px; border:1px solid rgba(3,70,42,0.06); background:transparent; cursor:pointer; font-weight:800}
+    .lang-btn.active{background:linear-gradient(90deg,var(--leaf),var(--accent)); color:white}
+    .btn{padding:10px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:800}
+    .btn-primary{background:linear-gradient(90deg,var(--leaf), #36a56c); color:white; box-shadow:0 10px 28px rgba(47,168,100,0.08)}
+    .btn-ghost{background:transparent; border:1px solid rgba(3,70,42,0.06)}
+
+    /* -------------------- HERO (trees + leaves canvas) -------------------- */
+    .hero{
+      position:relative; margin:18px 12px; border-radius:16px; overflow:visible; padding:26px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(245,255,250,0.96)); box-shadow:0 30px 80px rgba(4,20,10,0.04);
+      display:grid; grid-template-columns: 1fr 360px; gap:18px; align-items:center;
+      min-height:360px;
+    }
+    canvas#leavesCanvas{position:absolute; inset:0; z-index:10; pointer-events:none}
+    .grow-progress{position:absolute; left:18px; top:18px; z-index:40; display:flex; gap:8px; align-items:center}
+    .progress-bar{width:220px; height:12px; background:linear-gradient(90deg,#f1fff2,#e8fcec); border-radius:999px; overflow:hidden; border:1px solid rgba(3,70,42,0.06)}
+    .progress-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--leaf),var(--accent)); transition:width .6s ease}
+    .hero-left{position:relative; z-index:30}
+    .hero-right{z-index:30}
+
+    h1{font-family:var(--display-font); font-weight:800; font-size:clamp(1.25rem,3.2vw,2.2rem); margin:6px 0}
+    p.lead{color:var(--muted); margin:6px 0 0}
+
+    .tree-row{display:flex; gap:12px; align-items:end; justify-content:flex-start; margin-top:12px}
+    .tree{width:86px; height:180px; position:relative; display:flex; align-items:flex-end; justify-content:center}
+    /* tree trunk */
+    .trunk{width:18px; height:60px; background:#7a5a3f; border-radius:6px; position:absolute; bottom:0; z-index:2; transition:height .6s ease}
+    /* canopy as SVG-like circle stack */
+    .canopy{position:absolute; bottom:38px; z-index:3; transform-origin:center bottom; transition:transform .9s cubic-bezier(.2,.9,.28,1)}
+    .canopy svg{display:block}
+
+    /* small stat tiles */
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px}
+    .stat{padding:12px; border-radius:10px; background:var(--card); box-shadow:var(--shadow); text-align:center}
+    .stat .num{font-weight:900; color:var(--forest-mid); font-size:20px}
+
+    /* sections */
+    main{padding:18px; max-width:var(--maxw); margin:0 auto}
+    section{margin:18px 0; padding:14px; border-radius:12px; background:var(--card); box-shadow:var(--shadow)}
+    .split{display:grid; grid-template-columns:1fr 360px; gap:16px; align-items:start}
+
+    /* commitments (timeline style) */
+    .commitments-wrap{display:grid; grid-template-columns:1fr 360px; gap:14px}
+    .commit-form{padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#f8fff9); border:1px solid rgba(3,70,42,0.04)}
+    .commit-list{max-height:420px; overflow:auto; display:flex; flex-direction:column; gap:10px; padding:6px}
+    .commit-item{padding:10px; border-radius:10px; background:linear-gradient(180deg,#fbfff8,#f2fff2); border-left:6px solid var(--leaf); opacity:0; transform:translateY(12px)}
+    .commit-item.show{opacity:1; transform:none; transition:all .45s cubic-bezier(.2,.9,.28,1)}
+
+    /* testimonials */
+    .testimonials{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .testimonial{padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#f6fff7); border:1px solid rgba(3,70,42,0.03)}
+    .who{font-weight:900; color:var(--forest-mid)}
+
+    /* questions */
+    .questions{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+
+    /* reveal animations */
+    .fade-up{opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.9,.28,1)}
+    .fade-up.in{opacity:1; transform:translateY(0)}
+    .scale-in{opacity:0; transform:scale(.96); transition:opacity .6s, transform .6s}
+    .scale-in.in{opacity:1; transform:scale(1)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding:18px}
+      .split{grid-template-columns:1fr}
+      .commitments-wrap{grid-template-columns:1fr}
+      .testimonials{grid-template-columns:1fr}
+      nav ul{display:none}
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      .stats{grid-template-columns:1fr}
+      .questions{grid-template-columns:1fr}
+    }
+
+    /* accessibility helper */
+    .sr-only{position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden}
+  </style>
+</head>
+<body>
+  <!-- Leaves canvas sits above background but below content -->
+  <canvas id="leavesCanvas" aria-hidden="true"></canvas>
+
+  <!-- HERO -->
+  <header class="container" role="banner" aria-label="Encabezado Guardianes Verdes">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🌲</div>
+      <div>
+        <div style="font-weight:900">Guardianes Verdes</div>
+        <div style="font-size:13px; color:var(--muted)">Concientización sobre bosques</div>
+      </div>
+    </div>
+
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#causas">Causas</a></li>
+        <li><a href="#soluciones">Soluciones</a></li>
+        <li><a href="#compromisos">Compromisos</a></li>
+      </ul>
+    </nav>
+
+    <div class="controls" role="group" aria-label="Controles">
+      <div>
+        <button class="lang-btn" id="btnEs" aria-pressed="true">ES</button>
+        <button class="lang-btn" id="btnEn" aria-pressed="false">EN</button>
+      </div>
+      <div>
+        <button class="btn btn-primary" id="pledgeTop">Me comprometo</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero container" role="region" aria-labelledby="hero-title">
+    <div class="grow-progress" aria-hidden="true">
+      <div style="font-weight:900; font-size:13px; color:var(--forest-mid)">Reforestación</div>
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="hero-left">
+      <div class="kicker">Conciencia · Bosques</div>
+      <h1 id="hero-title">Guardianes Verdes — protege nuestros bosques</h1>
+      <p class="lead">Los bosques sostienen la biodiversidad, regulan el clima y sostienen comunidades. Entiende por qué y cómo actuar.</p>
+
+      <div class="tree-row" aria-hidden="false" id="treeRow" title="Árboles que crecen con tus compromisos">
+        <!-- trees inserted by HTML for accessibility and JS control -->
+        <div class="tree" data-index="0" aria-hidden="false">
+          <div class="canopy" id="canopy-0" style="transform:scaleY(0.6)"><svg width="86" height="86" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="28" fill="#9ed9a3"/></svg></div>
+          <div class="trunk" id="trunk-0" style="height:52px"></div>
+        </div>
+        <div class="tree" data-index="1">
+          <div class="canopy" id="canopy-1" style="transform:scaleY(0.6)"><svg width="86" height="86" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="42" rx="30" ry="24" fill="#8fd495"/></svg></div>
+          <div class="trunk" id="trunk-1" style="height:54px"></div>
+        </div>
+        <div class="tree" data-index="2">
+          <div class="canopy" id="canopy-2" style="transform:scaleY(0.6)"><svg width="86" height="86" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 60 C 30 10, 70 10, 90 60 Q50 90 10 60" fill="#7dcf8f"/></svg></div>
+          <div class="trunk" id="trunk-2" style="height:48px"></div>
+        </div>
+        <div class="tree" data-index="3">
+          <div class="canopy" id="canopy-3" style="transform:scaleY(0.6)"><svg width="86" height="86" viewBox="0 0 100 100" aria-hidden="true"><circle cx="48" cy="38" r="26" fill="#b4e3b4"/></svg></div>
+          <div class="trunk" id="trunk-3" style="height:50px"></div>
+        </div>
+      </div>
+
+      <div class="stats" role="list" aria-label="Estadísticas">
+        <div class="stat fade-up" role="listitem">
+          <div class="num">> 1,5M</div>
+          <div class="small muted">ha deforestadas anuales</div>
+        </div>
+        <div class="stat fade-up">
+          <div class="num">+ Biodiversidad</div>
+          <div class="small muted">Bosques albergan la mayoría de especies terrestres</div>
+        </div>
+        <div class="stat fade-up">
+          <div class="num">Comunidades</div>
+          <div class="small muted">Pueblos y servicios ecosistémicos</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero-right">
+      <div class="side-card fade-up" role="complementary" aria-label="Llamado a la acción">
+        <strong>Actúa hoy</strong>
+        <p class="muted small" style="margin-top:6px">Plantar un árbol, apoyar proyectos locales y reducir productos que fomentan deforestación marcan la diferencia.</p>
+        <div style="display:flex; gap:8px; margin-top:10px">
+          <button class="btn btn-primary" id="plantOne">Plantar simbólico</button>
+          <button class="btn btn-ghost" id="learnMore">Más información</button>
+        </div>
+      </div>
+
+      <div class="side-card fade-up" style="margin-top:12px">
+        <strong>Guía rápida</strong>
+        <ol class="muted" style="padding-left:18px; margin-top:8px">
+          <li>Evita productos ligados a deforestación</li>
+          <li>Apoya reforestación local</li>
+          <li>Participa en conservación</li>
+        </ol>
+      </div>
+    </aside>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container" id="main" role="main">
+    <!-- CAUSAS -->
+    <section id="causas" class="fade-up" aria-labelledby="causas-title">
+      <h2 id="causas-title">Causas de la deforestación</h2>
+      <p class="muted">Las causas son múltiples: ganadería extensiva, expansión agrícola, tala ilegal, minería y urbanización.</p>
+
+      <div class="split" style="margin-top:12px">
+        <div>
+          <div style="padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#f9fff7); border:1px solid rgba(3,70,42,0.04)">
+            <strong>Ganadería y agricultura</strong>
+            <p class="muted small">Conversión de bosques a pastos y monocultivos para exportación.</p>
+          </div>
+
+          <div style="padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#f9fff7); margin-top:12px">
+            <strong>Tala y minería ilegal</strong>
+            <p class="muted small">Impacto permanente y degradación de suelos y cursos de agua.</p>
+          </div>
+        </div>
+
+        <aside>
+          <div style="padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#f9fff7)">
+            <strong>Dato</strong>
+            <div class="muted" style="margin-top:6px">Los bosques reducen el riesgo de inundaciones y mantienen ciclos hidrológicos locales.</div>
+          </div>
+
+          <div style="padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#f9fff7); margin-top:12px">
+            <strong>Economía</strong>
+            <p class="muted small">Alternativas sostenibles generan empleo y valor local.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SOLUCIONES -->
+    <section id="soluciones" class="fade-up" style="margin-top:12px">
+      <h2>Soluciones y buenas prácticas</h2>
+      <p class="muted">Restauración ecológica, manejo forestal sostenible, zonas protegidas y consumo responsable son claves.</p>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px">
+        <div style="padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#f9fff7)">
+          <strong>Reforestación</strong><div class="muted small" style="margin-top:6px">Proyectos comunitarios y técnicas de siembra nativa.</div>
+        </div>
+        <div style="padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#f9fff7)">
+          <strong>Manejo sostenible</strong><div class="muted small" style="margin-top:6px">Certificaciones y prácticas que conservan ecosistemas.</div>
+        </div>
+        <div style="padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#f9fff7)">
+          <strong>Políticas</strong><div class="muted small" style="margin-top:6px">Monitoreo, sanciones y apoyos a alternativas productivas.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="fade-up" style="margin-top:12px">
+      <h2>Voces expertas</h2>
+      <p class="muted">Escucha a quienes estudian y protegen los bosques.</p>
+
+      <div class="testimonials" style="margin-top:12px">
+        <div class="testimonial scale-in">
+          <div class="who">Dra. Carla Mejía — Ecóloga</div>
+          <div class="muted" style="margin-top:6px">"Los bosques son reservorios de vida; su protección es inversión en futuro."</div>
+        </div>
+
+        <div class="testimonial fade-up">
+          <div class="who">Ing. Rafael Ortiz — Reforestación</div>
+          <div class="muted" style="margin-top:6px">"Plantar con especies nativas y monitorear sobrevivencia es esencial para restauración."</div>
+        </div>
+
+        <div class="testimonial scale-in">
+          <div class="who">Sra. Juana — Guardaparques</div>
+          <div class="muted" style="margin-top:6px">"La comunidad es la principal defensora de los bosques; educación y respeto son clave."</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPROMISOS -->
+    <section id="compromisos" class="fade-up" style="margin-top:12px">
+      <h2>Compromisos: planta con tu palabra</h2>
+      <p class="muted">Escribe compromisos reales y medibles. Cada compromiso suma a la intensidad del crecimiento simbólico de los árboles.</p>
+
+      <div class="commitments-wrap" style="margin-top:12px">
+        <div>
+          <div class="commit-form" role="form" aria-label="Formulario de compromisos">
+            <label for="commitText" class="muted small">Tu compromiso (mín. 8 caracteres)</label>
+            <textarea id="commitText" placeholder="Ej: Participaré en una jornada de reforestación local" style="width:100%; min-height:100px; padding:10px; border-radius:8px; border:1px solid rgba(3,70,42,0.04)"></textarea>
+
+            <div style="display:flex; gap:8px; margin-top:8px">
+              <input id="commitName" placeholder="Tu nombre (opcional)" style="padding:10px; border-radius:8px; border:1px solid rgba(3,70,42,0.04); flex:1" />
+              <select id="commitCategory" style="padding:10px; border-radius:8px; border:1px solid rgba(3,70,42,0.04)">
+                <option value="voluntariado">Voluntariado</option>
+                <option value="donacion">Donación</option>
+                <option value="educacion">Educación</option>
+                <option value="consumo">Consumo responsable</option>
+              </select>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:center; margin-top:10px">
+              <button class="btn btn-primary" id="addCommit">Agregar compromiso</button>
+              <button class="btn btn-ghost" id="clearCommits">Borrar todos</button>
+              <button class="btn btn-ghost" id="exportCommits">Exportar (.json)</button>
+              <div style="margin-left:auto; color:var(--muted)"><span id="commitCount">0</span> compromisos</div>
+            </div>
+
+            <small class="muted" style="display:block; margin-top:8px">Tus compromisos se guardan localmente en tu dispositivo y puedes exportarlos.</small>
+          </div>
+        </div>
+
+        <aside>
+          <div class="side-card">
+            <strong>Compromisos recientes</strong>
+            <div id="commitList" class="commit-list" aria-live="polite" style="margin-top:8px"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS REFLEXIVAS -->
+    <section id="preguntas" class="fade-up" style="margin-top:12px">
+      <h2>Preguntas para pensar</h2>
+      <div class="questions" style="margin-top:12px">
+        <div class="question fade-up" tabindex="0">
+          <h3>¿Qué producto en tu compra puede estar ligado a deforestación?</h3>
+          <p class="muted">Piensa en carne, aceite de palma, soja y maderas.</p>
+        </div>
+        <div class="question fade-up" tabindex="0">
+          <h3>¿Conoces proyectos locales de reforestación?</h3>
+          <p class="muted">Apoyarlos multiplica impacto.</p>
+        </div>
+        <div class="question fade-up" tabindex="0">
+          <h3>¿Qué acción pequeña puedes hacer esta semana?</h3>
+          <p class="muted">Plantar una semilla, compartir información o donar tiempo.</p>
+        </div>
+        <div class="question fade-up" tabindex="0">
+          <h3>¿Cómo involucrarías a tu comunidad?</h3>
+          <p class="muted">Ideas: jornadas, educación escolar, puntos de encuentro verde.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top:18px">
+      <div style="display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap">
+        <div>
+          <strong>Guardianes Verdes</strong>
+          <div class="muted small">© <span id="year"></span> — Concientización sobre bosques</div>
+        </div>
+        <div class="muted small">Fuentes: ONG, investigaciones locales — Información ilustrativa</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- -------------------- SCRIPTS -------------------- -->
+  <script>
+    // ---------- Initialization ----------
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- i18n (ES/EN) ----------
+    const DICT = {
+      es: {
+        pledge: 'Me comprometo',
+        addCommit: 'Agregar compromiso',
+        clear: 'Borrar todos',
+        export: 'Exportar (.json)',
+        plantOne: 'Plantar simbólico',
+        learnMore: 'Más información'
+      },
+      en: {
+        pledge: 'I pledge',
+        addCommit: 'Add commitment',
+        clear: 'Clear all',
+        export: 'Export (.json)',
+        plantOne: 'Plant symbolic tree',
+        learnMore: 'Learn more'
+      }
+    };
+    function applyLang(lang){
+      localStorage.setItem('gv_lang', lang);
+      document.documentElement.lang = lang;
+      document.getElementById('pledgeTop').textContent = DICT[lang].pledge;
+      document.getElementById('addCommit').textContent = DICT[lang].addCommit;
+      document.getElementById('clearCommits').textContent = DICT[lang].clear;
+      document.getElementById('exportCommits').textContent = DICT[lang].export;
+      document.getElementById('plantOne').textContent = DICT[lang].plantOne;
+      document.getElementById('learnMore').textContent = DICT[lang].learnMore;
+      // active states
+      document.getElementById('btnEs').classList.toggle('active', lang === 'es');
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+    }
+    const detected = (navigator.language && navigator.language.startsWith('en')) ? 'en' : 'es';
+    const savedLang = localStorage.getItem('gv_lang') || detected;
+    document.getElementById('btnEs').addEventListener('click', ()=> applyLang('es'));
+    document.getElementById('btnEn').addEventListener('click', ()=> applyLang('en'));
+    applyLang(savedLang);
+
+    // ---------- Leaves Canvas Animation ----------
+    (function(){
+      const canvas = document.getElementById('leavesCanvas');
+      const ctx = canvas.getContext('2d');
+      let W = canvas.width = innerWidth;
+      let H = canvas.height = innerHeight * 0.75;
+      const leaves = [];
+      function rand(a,b){ return Math.random()*(b-a)+a; }
+      function makeLeaf(){
+        return {
+          x: rand(0,W),
+          y: rand(-H, 0),
+          r: rand(10,28),
+          vy: rand(0.4,1.4),
+          vx: rand(-0.6,0.6),
+          rot: rand(0, Math.PI*2),
+          rotV: rand(-0.02,0.02),
+          hue: rand(90,140),
+          alpha: rand(0.6,1)
+        };
+      }
+      function init(){
+        leaves.length=0;
+        const n = Math.round((W/1200)*32);
+        for(let i=0;i<n;i++) leaves.push(makeLeaf());
+      }
+      function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight * 0.75; init(); }
+      addEventListener('resize', resize);
+      init();
+      function drawLeaf(l){
+        ctx.save();
+        ctx.translate(l.x, l.y);
+        ctx.rotate(l.rot);
+        ctx.globalAlpha = l.alpha;
+        // simple leaf shape using path
+        ctx.fillStyle = `hsl(${l.hue} 40% 50%)`;
+        ctx.beginPath();
+        ctx.moveTo(0, -l.r/2);
+        ctx.bezierCurveTo(l.r/2, -l.r/6, l.r/2, l.r/3, 0, l.r/2);
+        ctx.bezierCurveTo(-l.r/2, l.r/3, -l.r/2, -l.r/6, 0, -l.r/2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+        ctx.restore();
+      }
+      function tick(){
+        ctx.clearRect(0,0,W,H);
+        leaves.forEach(l=>{
+          l.x += l.vx + Math.sin(Date.now()/1200 + l.x/100)*0.2;
+          l.y += l.vy;
+          l.rot += l.rotV;
+          if(l.y > H + 40){ Object.assign(l, makeLeaf(), {y: rand(-80, -10)}); }
+          drawLeaf(l);
+        });
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    // ---------- Tree growth logic (scroll + commitments) ----------
+    (function(){
+      const canopies = Array.from(document.querySelectorAll('.canopy'));
+      const trunks = Array.from(document.querySelectorAll('.trunk'));
+      // saved progress 0..1
+      let progress = parseFloat(localStorage.getItem('gv_reforest_progress') || '0');
+
+      function applyProgress(){
+        // map progress to canopy scale and trunk height
+        canopies.forEach((c, idx)=>{
+          // each tree gets baseScale + progress influence (slightly stagger)
+          const base = 0.6;
+          const extra = progress * (0.6 + idx*0.05);
+          c.style.transform = `scaleY(${Math.min(1.6, base + extra)})`;
+        });
+        trunks.forEach((t, idx)=>{
+          const baseH = 48 + (idx*2);
+          const add = Math.round(progress * 60); // up to +60px
+          t.style.height = (baseH + add) + 'px';
+        });
+        // update progress bar
+        const pct = Math.round(progress * 100);
+        const fill = document.getElementById('progressFill');
+        fill.style.width = pct + '%';
+        const bar = document.getElementById('progressBar');
+        bar.setAttribute('aria-valuenow', pct);
+      }
+
+      // increment via commits or planting
+      window.__gv_incrementProgress = function(amount){
+        progress = Math.min(1, progress + amount);
+        localStorage.setItem('gv_reforest_progress', String(progress));
+        applyProgress();
+      };
+      window.__gv_resetProgress = function(){
+        progress = 0; localStorage.setItem('gv_reforest_progress', '0'); applyProgress();
+      };
+
+      // make small growth on scroll position as well
+      function onScroll(){
+        const docH = document.body.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? window.scrollY / docH : 0;
+        // map to a small progress addition without storing (visual only)
+        const visualBoost = Math.min(0.15, pct*0.15);
+        const saved = parseFloat(localStorage.getItem('gv_reforest_progress') || '0');
+        // temporarily show combined but do not persist
+        const display = Math.min(1, saved + visualBoost);
+        // apply display to canopies/trunks
+        canopies.forEach((c, idx)=>{
+          const base = 0.6;
+          const extra = display * (0.6 + idx*0.05);
+          c.style.transform = `scaleY(${Math.min(1.6, base + extra)})`;
+        });
+        trunks.forEach((t, idx)=>{
+          const baseH = 48 + (idx*2);
+          const add = Math.round(display * 60);
+          t.style.height = (baseH + add) + 'px';
+        });
+      }
+      addEventListener('scroll', onScroll, {passive:true});
+      // initial apply
+      applyProgress();
+
+      // expose applyProgress for other scripts
+      window.__gv_applyProgress = applyProgress;
+    })();
+
+    // ---------- Intersection Observer for reveal animations ----------
+    (function(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(en=>{
+          if(en.isIntersecting) en.target.classList.add('in');
+        });
+      }, {threshold:0.16});
+      document.querySelectorAll('.fade-up, .scale-in, .stat, .testimonial, .commit-item').forEach(el=> obs.observe(el));
+    })();
+
+    // ---------- Commitments: localStorage + UI + progress link ----------
+    (function(){
+      const ta = document.getElementById('commitText');
+      const nameI = document.getElementById('commitName');
+      const cat = document.getElementById('commitCategory');
+      const addBtn = document.getElementById('addCommit');
+      const clearBtn = document.getElementById('clearCommits');
+      const exportBtn = document.getElementById('exportCommits');
+      const list = document.getElementById('commitList');
+      const count = document.getElementById('commitCount');
+
+      function uid(){ return 'gv'+Math.random().toString(36).slice(2,9); }
+      function load(){ try{ return JSON.parse(localStorage.getItem('gv_commits')||'[]'); }catch(e){ return []; } }
+      function save(arr){ localStorage.setItem('gv_commits', JSON.stringify(arr)); }
+      function esc(s){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+      function render(){
+        const arr = load();
+        list.innerHTML = '';
+        count.textContent = arr.length;
+        if(arr.length === 0){
+          const el = document.createElement('div'); el.className='muted'; el.textContent = (localStorage.getItem('gv_lang')==='en' ? 'No commitments yet. Be the first!' : 'Aún no hay compromisos. ¡Sé el primero!');
+          list.appendChild(el); return;
+        }
+        arr.slice().reverse().forEach(it=>{
+          const d = document.createElement('div');
+          d.className = 'commit-item';
+          d.setAttribute('data-id', it.id);
+          d.innerHTML = `
+            <div style="display:flex; gap:12px; align-items:flex-start">
+              <div style="width:44px; height:44px; border-radius:8px; background:linear-gradient(180deg,#eef9ee,#e6f6e8); display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--forest-mid)">${ it.name ? it.name.charAt(0).toUpperCase() : '👤' }</div>
+              <div style="flex:1">
+                <div style="font-weight:800">${ esc(it.text) }</div>
+                <div class="muted small" style="margin-top:6px">${ esc(it.name || (localStorage.getItem('gv_lang')==='en' ? 'Anonymous' : 'Anónimo')) } · ${ new Date(it.time).toLocaleString() }</div>
+                <div class="muted small" style="margin-top:6px">Categoría: ${ esc(it.category) }</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px">
+                <button data-id="${it.id}" class="delBtn" style="background:transparent; border:1px solid rgba(3,70,42,0.04); padding:6px 8px; border-radius:8px; cursor:pointer">Eliminar</button>
+              </div>
+            </div>
+          `;
+          list.appendChild(d);
+          setTimeout(()=> d.classList.add('show'), 40);
+        });
+
+        // delete handlers
+        list.querySelectorAll('.delBtn').forEach(b=> b.addEventListener('click', ()=>{
+          const id = b.getAttribute('data-id');
+          let arr = load(); arr = arr.filter(x=> x.id !== id); save(arr); render();
+        }));
+      }
+
+      addBtn.addEventListener('click', ()=>{
+        const text = ta.value.trim();
+        if(text.length < 8){ alert((localStorage.getItem('gv_lang')==='en')? 'Write a longer commitment (min 8 chars).' : 'Escribe un compromiso más largo (mín. 8 caracteres).'); ta.focus(); return; }
+        const item = { id: uid(), text, name: nameI.value.trim(), category: cat.value, time: Date.now() };
+        const arr = load(); arr.push(item); save(arr);
+        // each commitment increases reforest progress by 4% (visual + persistent)
+        window.__gv_incrementProgress(0.04);
+        ta.value=''; nameI.value=''; render();
+        addBtn.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}], {duration:220});
+      });
+
+      clearBtn.addEventListener('click', ()=>{
+        if(confirm((localStorage.getItem('gv_lang')==='en')? 'Clear all commitments?' : '¿Borrar todos los compromisos?')){
+          localStorage.removeItem('gv_commits'); render(); window.__gv_resetProgress();
+        }
+      });
+
+      exportBtn.addEventListener('click', ()=>{
+        const arr = load();
+        const blob = new Blob([JSON.stringify(arr,null,2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'compromisos_bosques.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      });
+
+      // initial render
+      render();
+      window.addEventListener('storage', (e)=> { if(e.key === 'gv_commits') render(); });
+
+    })();
+
+    // ---------- Quick pledge prompt ----------
+    document.getElementById('pledgeTop').addEventListener('click', ()=>{
+      const lang = localStorage.getItem('gv_lang') || ((navigator.language && navigator.language.startsWith('en')) ? 'en' : 'es');
+      const text = prompt((lang==='en') ? 'Write a quick commitment (e.g. I will join a tree planting day):' : 'Escribe un compromiso rápido (ej: Participaré en una jornada de plantación):');
+      if(text && text.trim().length > 4){
+        const arr = JSON.parse(localStorage.getItem('gv_commits') || '[]');
+        arr.push({ id:'gv'+Math.random().toString(36).slice(2,9), text:text.trim(), name:(lang==='en' ? 'Web user' : 'Usuario web'), category:'quick', time: Date.now() });
+        localStorage.setItem('gv_commits', JSON.stringify(arr));
+        window.__gv_incrementProgress(0.02);
+        alert((lang==='en') ? 'Thanks! Commitment added.' : '¡Gracias! Compromiso agregado.');
+        try{ window.dispatchEvent(new Event('storage')); }catch(e){}
+      }
+    });
+
+    // ---------- Plant symbolic button ----------
+    document.getElementById('plantOne').addEventListener('click', ()=>{
+      window.__gv_incrementProgress(0.03);
+      alert((localStorage.getItem('gv_lang')==='en') ? 'Thank you — a symbolic tree was planted.' : 'Gracias — se plantó un árbol simbólico.' );
+    });
+
+    // ---------- Learn more scroll ----------
+    document.getElementById('learnMore').addEventListener('click', ()=> {
+      document.getElementById('soluciones').scrollIntoView({behavior:'smooth'});
+    });
+
+    // ---------- Keyboard shortcut L toggles language ----------
+    window.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase() === 'l'){
+        const cur = localStorage.getItem('gv_lang') || ((navigator.language && navigator.language.startsWith('en')) ? 'en' : 'es');
+        const next = cur === 'es' ? 'en' : 'es';
+        applyLang(next);
+        alert((next==='en') ? 'Language: English' : 'Idioma: Español');
+      }
+    });
+
+    // ---------- Accessibility: focus outlines (simple) ----------
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+
+  </script>
+</body>
+</html>

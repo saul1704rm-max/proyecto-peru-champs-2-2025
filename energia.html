@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Conciencia — Energía y Tú</title>
+<meta name="description" content="Página de concientización sobre energía: eficiencia, consumo responsable y microacciones para un futuro sostenible." />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffde7;--card:#ffffff;--text:#3e2723;--muted:#6d4c41;
+  --accent:#ffb300;--accent-dark:#ff6f00;--accent-blue:#0288d1;
+  --glass: rgba(255,255,255,0.7);--maxw:1200px;--radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#3e2723;--card:#4e342e;--text:#fffde7;--muted:#ffcc80;--glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box} html,body{height:100%} body{
+  margin:0;font-family:'Poppins',system-ui,Arial; background:linear-gradient(180deg,var(--bg),#ffe082 70%); color:var(--text);
+  line-height:1.45; transition:background .3s,color .3s; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:20px;}
+header.site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:sticky;top:0;backdrop-filter: blur(6px);z-index:100;background:var(--bg);}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 8px 24px rgba(255,179,0,0.12)}
+.brand h1{font-size:1.1rem;margin:0}
+.nav {display:flex;gap:12px;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+.nav a:hover{background:var(--glass);color:var(--text)}
+.theme-toggle{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:10px;cursor:pointer;font-weight:700}
+[data-theme="dark"] .theme-toggle{border:1px solid rgba(255,255,255,0.04)}
+.hero{display:grid;grid-template-columns:420px 1fr;gap:26px;align-items:center;padding:28px 0}
+.hero .copy h2{font-size:2.2rem;margin:0 0 12px}
+.hero .copy p{color:var(--muted);margin:0 0 18px;font-size:1.05rem}
+.cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:999px;border:none;cursor:pointer;font-weight:700;box-shadow:0 8px 20px rgba(255,179,0,0.12);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(255,179,0,0.18);}
+.btn.secondary{background:transparent;color:var(--accent-dark);border:2px solid var(--accent-dark)}
+.visual{border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,0.08)}
+.visual img{display:block;width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 20px rgba(16,24,40,0.05);border:1px solid rgba(0,0,0,0.04);transition:transform .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,0.12);}
+[data-theme="dark"] .card{box-shadow:0 6px 18px rgba(0,0,0,0.12);border:1px solid rgba(255,255,255,0.03)}
+.stat-num{font-size:1.6rem;font-weight:800;color:var(--accent-dark)}
+.muted{color:var(--muted);font-size:.95rem}
+.hidden{opacity:0;transform:translateY(12px);transition:opacity .45s, transform .45s}
+.reveal{opacity:1;transform:none}
+.actions-list{display:flex;flex-direction:column;gap:10px}
+.action-item{display:flex;gap:12px;align-items:flex-start}
+.dot{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.timeline{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.timeline .item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(90deg,#fffde7,#ffe082);border:1px solid rgba(0,0,0,0.03)}
+[data-theme="dark"] .timeline .item{background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.03))}
+.bar{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-blue));flex:1;margin-left:12px;margin-right:12px}
+footer{margin-top:28px;padding:22px;border-radius:12px;background:linear-gradient(90deg,var(--accent-dark),var(--accent));color:#fff;text-align:center}
+@media(max-width:900px){ .hero{grid-template-columns:1fr} }
+@media(max-width:520px){ .brand h1{display:none} .nav{display:none} .hero{gap:12px} .visual{height:220px} }
+</style>
+</head>
+<body>
+
+<header class="wrap site-header">
+  <div class="brand">
+    <div class="logo">E</div>
+    <div><h1>Conciencia — Energía y Tú</h1><div style="font-size:.83rem;color:var(--muted)">Eficiencia energética y consumo responsable</div></div>
+  </div>
+  <nav class="nav">
+    <a href="#acciones">Acciones</a>
+    <a href="#impacto">Impacto</a>
+    <a href="#problema">Problema</a>
+    <a href="#curiosidades">Curiosidades</a>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- HERO -->
+<section class="hero">
+  <aside class="visual">
+    <img src="https://images.unsplash.com/photo-1571748989590-2c2cfe2797bc?auto=format&fit=crop&w=1400&q=60" alt="Energía solar" loading="lazy">
+  </aside>
+  <div class="copy">
+    <h2>Cuida la energía, cuida el planeta</h2>
+    <p>Pequeñas acciones diarias pueden reducir tu consumo eléctrico y fomentar energías limpias.</p>
+    <div class="cta-row">
+      <button class="btn" onclick="document.getElementById('acciones').scrollIntoView({behavior:'smooth'})">Ver microacciones</button>
+      <button class="btn secondary" onclick="document.getElementById('impacto').scrollIntoView({behavior:'smooth'})">Ver impacto</button>
+    </div>
+  </div>
+</section>
+
+<!-- ACCIONES -->
+<section id="acciones" style="margin-top:18px">
+  <h2>Microacciones diarias</h2>
+  <div class="grid">
+    <div class="card hidden" data-reveal>
+      <h4>Iluminación eficiente</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">1</div>Apaga luces al salir de una habitación</div>
+        <div class="action-item"><div class="dot">2</div>Usa bombillas LED de bajo consumo</div>
+      </div>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Electrodomésticos</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">3</div>Desconecta aparatos en standby</div>
+        <div class="action-item"><div class="dot">4</div>Usa lavadora y lavavajillas en cargas completas</div>
+      </div>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Energías limpias</h4>
+      <div class="actions-list">
+        <div class="action-item"><div class="dot">5</div>Instala paneles solares si es posible</div>
+        <div class="action-item"><div class="dot">6</div>Infórmate sobre programas de energía renovable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section id="impacto" style="margin-top:18px">
+  <h2>Impacto estimado</h2>
+  <div class="grid">
+    <div class="card hidden" data-reveal>
+      <div class="muted">Consumo promedio diario</div>
+      <div class="stat-num" data-target="15">0</div>
+      <div class="muted">kWh por hogar</div>
+    </div>
+    <div class="card hidden" data-reveal>
+      <div class="muted">Ahorro potencial anual</div>
+      <div class="stat-num" data-target="5400">0</div>
+      <div class="muted">kWh con microacciones</div>
+    </div>
+    <div class="card hidden" data-reveal>
+      <div class="muted">Acciones posibles</div>
+      <div class="stat-num" data-target="12">0</div>
+      <div class="muted">Pequeñas acciones de gran impacto</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema" style="margin-top:18px">
+  <h2>Problemas de energía</h2>
+  <div class="grid">
+    <div class="card hidden" data-reveal>
+      <h4>Dependencia fósil</h4>
+      <p class="muted">El 80% de la energía mundial aún proviene de combustibles fósiles.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Contaminación</h4>
+      <p class="muted">Quema de carbón y petróleo contribuye al cambio climático y emisiones tóxicas.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Desperdicio</h4>
+      <p class="muted">Aparatos en standby representan hasta 10% del consumo energético de un hogar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CURIOSIDADES -->
+<section id="curiosidades" style="margin-top:18px">
+  <h2>Curiosidades de la energía</h2>
+  <div class="grid">
+    <div class="card hidden" data-reveal>
+      <h4>Dato 1</h4>
+      <p class="muted">El Sol entrega en una hora la energía suficiente para abastecer el mundo un año.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Dato 2</h4>
+      <p class="muted">Un hogar que cambia todas sus bombillas a LED puede ahorrar hasta 60% de electricidad.</p>
+    </div>
+    <div class="card hidden" data-reveal>
+      <h4>Dato 3</h4>
+      <p class="muted">La energía eólica es ahora la más barata de producir en varios países.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">
+  <div style="max-width:var(--maxw);margin:0 auto;padding:18px;border-radius:10px;background:linear-gradient(90deg,var(--accent-dark),var(--accent));color:white;text-align:center">
+    <div style="font-weight:700;font-size:1.05rem">Conciencia — Energía y Tú</div>
+    <div style="margin-top:6px">“Conciencia hoy, futuro mañana”</div>
+    <div style="margin-top:10px" class="muted" aria-hidden="true">© 2025 — Página informativa y educativa</div>
+  </div>
+</footer>
+
+<script>
+const themeToggle=document.getElementById('themeToggle');
+themeToggle.addEventListener('click',()=>{const cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';const next=cur==='dark'?'light':'dark';if(next==='dark')document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');themeToggle.textContent=next==='dark'?'☀️':'🌙';});
+document.querySelectorAll('[data-reveal]').forEach(el=>{const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');e.target.classList.remove('hidden');}});},{threshold:0.1});obs.observe(el);});
+document.querySelectorAll('.stat-num').forEach(el=>{const target=Number(el.dataset.target)||0;let cur=0;const step=Math.max(1,Math.round(target/80));const id=setInterval(()=>{cur+=step;if(cur>=target){el.textContent=Intl.NumberFormat().format(target);clearInterval(id);}else el.textContent=Intl.NumberFormat().format(cur);},18);});
+</script>
+</body>
+</html>

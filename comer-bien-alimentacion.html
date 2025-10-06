@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Comer Bien, Vivir Mejor — Concientización sobre la Alimentación</title>
+  <meta name="description" content="Comer bien, vivir mejor — concientización sobre alimentación sostenible, desperdicio, nutrición y compromisos." />
+  <style>
+    /* ======================== VARIABLES & BASE ======================== */
+    :root{
+      --max-width:1200px;
+      --bg-a: #fff7ed;  /* warm beige */
+      --bg-b: #f0fff4;  /* soft green */
+      --accent:#f59e0b; /* orange */
+      --accent-2:#34d399; /* green */
+      --muted:#6b7280;
+      --card: rgba(255,255,255,0.98);
+      --glass: rgba(255,255,255,0.82);
+      --radius:14px;
+      --shadow: 0 18px 50px rgba(8,20,18,0.06);
+      --font-sans: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      --organic: 'Georgia', serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font-sans);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:#06201a;
+      background: linear-gradient(160deg, var(--bg-a) 0%, #fffef7 30%, var(--bg-b) 100%);
+      line-height:1.5;
+      overflow-y:scroll;
+    }
+    .container{max-width:var(--max-width); margin:0 auto; padding:clamp(10px,2.2vw,28px);}
+
+    h1{font-family:var(--organic); font-weight:800; font-size:clamp(1.05rem,2.4vw,1.6rem); margin:0}
+    h2{font-size:clamp(1.3rem,3.6vw,2.2rem); margin:8px 0}
+    h3{font-size:clamp(1.02rem,2.0vw,1.1rem); margin:8px 0}
+    p{font-size:clamp(0.95rem,1.6vw,1rem); margin:6px 0; color:var(--muted)}
+
+    a{color:var(--accent-2)}
+    img{max-width:100%; display:block}
+
+    /* ======================== HEADER ======================== */
+    header{
+      position:sticky; top:12px; z-index:150; margin:12px; border-radius:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95));
+      box-shadow:var(--shadow); padding:10px 12px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{
+      width:64px; height:64px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg,#fff1e0,#fff4ea); border:1px solid rgba(0,0,0,0.03);
+      box-shadow: 0 8px 24px rgba(245,158,11,0.06); font-weight:900; font-size:22px;
+    }
+    nav ul{display:flex; gap:10px; margin:0; padding:0; list-style:none}
+    nav a{padding:8px 10px; border-radius:8px; font-weight:700; color:#0b2a23; text-decoration:none}
+    nav a:hover{background:rgba(3,7,7,0.03)}
+
+    .controls{display:flex; gap:8px; align-items:center}
+    .lang-buttons{display:flex; gap:6px}
+    .lang-btn{padding:8px 10px; border-radius:8px; border:1px solid rgba(2,6,23,0.06); cursor:pointer; font-weight:800; background:transparent}
+    .lang-btn.active{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:white; box-shadow:0 8px 22px rgba(52,211,153,0.08)}
+    .btn{padding:10px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:800}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#fb923c); color:white; box-shadow:0 10px 30px rgba(245,158,11,0.12); transition:transform .18s}
+    .btn-primary:hover{transform:translateY(-3px)}
+    .btn-ghost{background:transparent; border:1px solid rgba(2,6,23,0.06)}
+
+    /* ======================== HERO (frutas flotantes) ======================== */
+    .hero{
+      position:relative; margin:18px 12px 6px; border-radius:18px; padding:24px;
+      display:grid; grid-template-columns: 1fr 360px; gap:18px; align-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.9));
+      box-shadow:0 30px 80px rgba(6,20,18,0.04);
+      overflow:visible;
+    }
+
+    /* decorative floating fruits (constant animation) */
+    .fruit {
+      position:absolute; width:64px; height:64px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 8px 20px rgba(3,6,6,0.06); font-size:20px;
+      will-change: transform;
+    }
+    @keyframes floatA { 0%{transform: translateY(0) rotate(0deg)} 50%{transform: translateY(-14px) rotate(6deg)} 100%{transform: translateY(0) rotate(0deg)} }
+    @keyframes floatB { 0%{transform: translateY(0) rotate(0deg)} 50%{transform: translateY(-8px) rotate(-8deg)} 100%{transform: translateY(0) rotate(0deg)} }
+
+    .fruit.apple{ background: linear-gradient(180deg,#ffedd5,#ffd7c0); left:8%; top:18%; animation: floatA 6s ease-in-out infinite; }
+    .fruit.pear{ background: linear-gradient(180deg,#ecfdf5,#c7f9e3); left:30%; top:6%; animation: floatB 7.2s ease-in-out infinite; }
+    .fruit.orange{ background: linear-gradient(180deg,#fff7ed,#ffd7a8); right:14%; top:12%; animation: floatA 5.6s ease-in-out infinite; }
+    .fruit.leaf{ background: linear-gradient(180deg,#f0fdf4,#dcfce7); right:6%; top:28%; animation: floatB 8s ease-in-out infinite; }
+
+    .hero-left{padding-right:8px}
+    .hero-right{display:flex; flex-direction:column; gap:12px; align-items:stretch}
+
+    .hero-card{padding:14px; border-radius:12px; background:var(--card); box-shadow:0 12px 30px rgba(6,20,18,0.04)}
+
+    /* plant growth animations for icons/graphics */
+    .seedling{display:inline-block; transform-origin:bottom center; opacity:0; transform:scaleY(0.2); transition:transform .9s cubic-bezier(.2,.9,.28,1), opacity .9s}
+    .seedling.grow{opacity:1; transform:scaleY(1)}
+
+    /* ======================== SECTIONS: layout variants ======================== */
+    section{margin:20px 12px; padding:16px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.96)); box-shadow:0 12px 30px rgba(6,20,18,0.04)}
+    .split{display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start}
+    .cards-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+
+    .stat{padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#fffdf8); text-align:center; box-shadow:0 8px 20px rgba(6,20,18,0.03)}
+    .stat .num{font-weight:900; font-size:20px; color:var(--accent-2)}
+    .stat .label{font-size:13px; color:var(--muted)}
+
+    /* recipe cards */
+    .recipe{display:flex; gap:12px; align-items:center; padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#fffbf6); border:1px solid rgba(2,6,23,0.03)}
+    .recipe img{width:84px; height:64px; border-radius:8px; object-fit:cover}
+
+    /* commitments unique layout (cards + badges) */
+    .commitments-wrap{display:grid; grid-template-columns:1fr 340px; gap:14px; align-items:start}
+    .commit-form{display:flex; flex-direction:column; gap:8px}
+    .commit-list{display:flex; flex-direction:column; gap:10px; max-height:420px; overflow:auto; padding-right:6px}
+    .commit-item{padding:10px; border-radius:10px; background:linear-gradient(180deg,#fff,#fbfff6); box-shadow:0 8px 18px rgba(6,20,18,0.03); opacity:0; transform:translateY(12px)}
+    .commit-item.show{opacity:1; transform:none; transition:all .45s cubic-bezier(.2,.9,.28,1)}
+
+    /* testimonials (card stack) */
+    .testimonials{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .testimonial{padding:12px; border-radius:12px; background:linear-gradient(180deg,#fff,#fff8f2); box-shadow:0 10px 30px rgba(6,20,18,0.04)}
+    .testimonial .who{font-weight:800; color:#093127}
+    .muted-italic{color:var(--muted); font-style:italic}
+
+    /* questions */
+    .questions{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .question{padding:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#fffdf8); border:1px solid rgba(2,6,23,0.03)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding:18px}
+      .hero-right{order:3}
+      .cards-grid{grid-template-columns:1fr 1fr}
+      .testimonials{grid-template-columns:1fr}
+      .commitments-wrap{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+    @media (max-width:520px){
+      .cards-grid{grid-template-columns:1fr}
+      .questions{grid-template-columns:1fr}
+    }
+
+    /* scroll-reveal classes */
+    .fade-up{opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.9,.28,1)}
+    .fade-up.in{opacity:1; transform:translateY(0)}
+    .grow-in{opacity:0; transform:scale(.96); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.9,.28,1)}
+    .grow-in.in{opacity:1; transform:scale(1)}
+
+    /* small helpers */
+    .small{font-size:0.88rem}
+    .center{display:flex; align-items:center; justify-content:center}
+  </style>
+</head>
+<body>
+  <!-- Floating fruits (decorative constant animations) -->
+  <div class="fruit apple" aria-hidden="true">🍎</div>
+  <div class="fruit pear" aria-hidden="true">🍐</div>
+  <div class="fruit orange" aria-hidden="true">🍊</div>
+  <div class="fruit leaf" aria-hidden="true">🍃</div>
+
+  <!-- Header -->
+  <header role="banner" aria-label="Encabezado Comer Bien">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🍽️</div>
+      <div>
+        <h1>Comer Bien</h1>
+        <div style="font-size:13px; color:var(--muted)">Vivir mejor · Alimentación sostenible</div>
+      </div>
+    </div>
+
+    <nav role="navigation" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#origen">Origen</a></li>
+        <li><a href="#desperdicio">Desperdicio</a></li>
+        <li><a href="#nutricion">Nutrición</a></li>
+        <li><a href="#compromisos">Compromisos</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+      </ul>
+    </nav>
+
+    <div class="controls" role="group" aria-label="Controles">
+      <div class="lang-buttons" role="radiogroup" aria-label="Seleccionar idioma">
+        <button class="lang-btn" id="btnEs" data-lang="es" aria-pressed="false">ES</button>
+        <button class="lang-btn" id="btnEn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="btn btn-primary" id="pledgeTop">Me comprometo</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero" role="region" aria-label="Introducción Comer Bien">
+    <div class="hero-left">
+      <div class="hero-card fade-up">
+        <div style="display:flex; gap:12px; align-items:center;">
+          <div style="width:64px; height:64px; border-radius:12px; background:linear-gradient(180deg,#fff7ed,#fff0d9); display:flex; align-items:center; justify-content:center; font-size:28px">🌱</div>
+          <div>
+            <div style="font-weight:900; font-size:18px">Comer bien, vivir mejor</div>
+            <div style="color:var(--muted); margin-top:6px">Alimentos locales, menos desperdicio, más salud. Descubre cómo tus decisiones alimentan el futuro.</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="document.getElementById('origen').scrollIntoView({behavior:'smooth'})">Origen de los alimentos</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('desperdicio').scrollIntoView({behavior:'smooth'})">Reducir desperdicio</button>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:12px; align-items:center">
+          <div style="flex:1" class="small muted">Ejemplo rápido: ahorrar 1 kg de comida evita ~4 kg CO₂e (estimado)</div>
+          <div style="padding:4px 8px; border-radius:8px; background:linear-gradient(90deg,var(--accent-2),#10b981); color:white; font-weight:700">Reto semanal</div>
+        </div>
+      </div>
+
+      <!-- quick stats (varied elements) -->
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px">
+        <div class="stat fade-up">
+          <div class="num">~1/3</div>
+          <div class="label">de la comida producida se desperdicia</div>
+        </div>
+        <div class="stat grow-in">
+          <div class="num">~30%</div>
+          <div class="label">reducción de impacto al comer local</div>
+        </div>
+        <div class="stat fade-up">
+          <div class="num">✅</div>
+          <div class="label">Pequeñas acciones, gran diferencia</div>
+        </div>
+      </div>
+
+      <!-- cards grid (many items to add density) -->
+      <div class="cards-grid" style="margin-top:16px">
+        <div class="card grow-in">
+          <strong>Producción</strong>
+          <p class="small">Cómo se produce tu alimento (transportes, fertilizantes, agua)</p>
+        </div>
+        <div class="card fade-up">
+          <strong>Temporada</strong>
+          <p class="small">Consumir según temporada reduce huella y apoya a productores locales</p>
+        </div>
+        <div class="card grow-in">
+          <strong>Procesamiento</strong>
+          <p class="small">Los alimentos ultraprocesados consumen más energía y recursos</p>
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="hero-right">
+      <div class="hero-card fade-up center" style="flex-direction:column; gap:8px;">
+        <strong style="font-size:16px">Recetas sostenibles</strong>
+        <div class="recipe grow-in">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=60" alt="Bowl saludable" />
+          <div>
+            <div style="font-weight:800">Bowl de temporada</div>
+            <div class="small muted">Ingredientes locales y sobras reutilizadas</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:6px">
+          <button class="btn btn-primary" id="viewRecipes">Ver recetas</button>
+          <button class="btn btn-ghost" id="saveRecipe">Guardar</button>
+        </div>
+      </div>
+
+      <div class="hero-card fade-up" style="margin-top:12px">
+        <strong>Guía rápida</strong>
+        <ol style="margin:8px 0 0; color:var(--muted); padding-left:18px">
+          <li>Compra local y de temporada</li>
+          <li>Planifica tus comidas</li>
+          <li>Reutiliza sobrantes</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container" id="main" role="main">
+    <!-- ORIGEN -->
+    <section id="origen" class="fade-up" aria-labelledby="origen-title">
+      <h2 id="origen-title">Origen de los alimentos</h2>
+      <p class="muted">Conocer el origen ayuda a tomar decisiones: huella de transporte, cultivo y prácticas agronómicas importan.</p>
+
+      <div class="split" style="margin-top:12px">
+        <div>
+          <div class="card fade-up">
+            <strong>Cadena alimentaria</strong>
+            <p class="small">Productor → Procesador → Distribuidor → Tienda → Hogar. Cada paso agrega impacto.</p>
+          </div>
+
+          <div class="card grow-in" style="margin-top:12px">
+            <strong>Etiquetas útiles</strong>
+            <p class="small">Local, Orgánico, Comercio Justo: qué significan y qué priorizar según tus valores.</p>
+          </div>
+
+          <div class="card fade-up" style="margin-top:12px">
+            <strong>Mapa de proximidad</strong>
+            <p class="small">Alimentos más cercanos reducen emisiones y benefician economía local.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="card grow-in">
+            <strong>Impactos en cifras</strong>
+            <ul style="padding-left:18px; color:var(--muted)">
+              <li>Transporte: variable según distancia y modo</li>
+              <li>Proteínas animales suelen tener mayor huella por kg</li>
+              <li>Frutas y verduras locales: menor huella y más nutrientes</li>
+            </ul>
+          </div>
+
+          <div class="card fade-up" style="margin-top:12px">
+            <strong>Historias de productores</strong>
+            <p class="small">Ejemplos de pequeños agricultores que adoptaron prácticas regenerativas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESPERDICIO -->
+    <section id="desperdicio" class="fade-up" aria-labelledby="desperdicio-title">
+      <h2 id="desperdicio-title">Desperdicio de alimentos</h2>
+      <p class="muted">Reducir desperdicio es acción directa: menos emisiones, más comida disponible y ahorro económico.</p>
+
+      <div style="margin-top:12px" class="card">
+        <strong>¿Dónde se desperdicia más?</strong>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px">
+          <div class="stat"><div class="num">30%</div><div class="label">Hogares</div></div>
+          <div class="stat"><div class="num">20%</div><div class="label">Restaurantes</div></div>
+          <div class="stat"><div class="num">15%</div><div class="label">Distribución</div></div>
+          <div class="stat"><div class="num">35%</div><div class="label">Producción</div></div>
+        </div>
+      </div>
+
+      <div class="cards-grid" style="margin-top:12px">
+        <div class="card fade-up">
+          <strong>Consejos prácticos</strong>
+          <ol style="padding-left:18px; color:var(--muted)">
+            <li>Planifica menús</li>
+            <li>Reutiliza sobras creativamente</li>
+            <li>Almacena correctamente</li>
+            <li>Compra porciones reales</li>
+          </ol>
+        </div>
+        <div class="card grow-in">
+          <strong>Banco de alimentos</strong>
+          <p class="small">Cómo donar y dónde encontrar redes locales.</p>
+        </div>
+        <div class="card fade-up">
+          <strong>Compostaje</strong>
+          <p class="small">Si no se puede donar, compostar es reciclar nutrientes y reducir residuos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUTRICIÓN -->
+    <section id="nutricion" class="fade-up" aria-labelledby="nutricion-title">
+      <h2 id="nutricion-title">Nutrición sostenible</h2>
+      <p class="muted">Alimentarse bien es bueno para ti y para el planeta. Menos ultraprocesados, más plantas, porciones adecuadas.</p>
+
+      <div class="split" style="margin-top:12px">
+        <div>
+          <div class="card grow-in">
+            <strong>Plato sostenible</strong>
+            <p class="small">50% verduras, 25% granos, 25% proteína (preferir vegetales y legumbres).</p>
+          </div>
+
+          <div class="card fade-up" style="margin-top:12px">
+            <strong>Beneficios</strong>
+            <ul style="padding-left:18px; color:var(--muted)">
+              <li>Mejora salud</li>
+              <li>Reduce impacto ambiental</li>
+              <li>Apoya biodiversidad</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="card grow-in">
+            <strong>Test: ¿Qué cambias hoy?</strong>
+            <p class="small">Pequeñas sustituciones diarias (ej: un plato sin carne a la semana) pueden tener gran efecto.</p>
+          </div>
+
+          <div class="card fade-up" style="margin-top:12px">
+            <strong>Recursos</strong>
+            <p class="small">Enlaces a guías, libros y organizaciones (ej: FAO, nutricionistas locales).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCIONES Y RETOS -->
+    <section id="acciones" class="fade-up" aria-labelledby="acciones-title">
+      <h2 id="acciones-title">Acciones y retos</h2>
+      <p class="muted">Elige un reto y documenta tu progreso. Pequeños cambios repetidos hacen la diferencia.</p>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px">
+        <div class="card grow-in">
+          <strong>Reto 1</strong>
+          <p class="small">Una semana sin desperdicio: planifica y usa sobras.</p>
+        </div>
+        <div class="card fade-up">
+          <strong>Reto 2</strong>
+          <p class="small">10 días con menú 70% vegetal.</p>
+        </div>
+        <div class="card grow-in">
+          <strong>Reto 3</strong>
+          <p class="small">Visita un mercado local y compra según temporada.</p>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap">
+        <button class="btn btn-primary" id="joinChallenge">Me uno al reto</button>
+        <button class="btn btn-ghost" id="shareChallenge">Compartir resultado</button>
+        <button class="btn btn-ghost" id="downloadPlan">Descargar plan semanal</button>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS (profesionales variados) -->
+    <section id="testimonios" class="fade-up" aria-labelledby="testimonios-title">
+      <h2 id="testimonios-title">Testimonios</h2>
+      <p class="muted">Voces de profesionales: nutricionistas, agricultores y chefs sostenibles.</p>
+
+      <div class="testimonials" style="margin-top:12px">
+        <div class="testimonial grow-in">
+          <div class="who">Dra. Elena Morales — Nutricionista</div>
+          <div class="muted-italic">"Una dieta más vegetal mejora la salud y reduce la huella climática. Pequeños cambios, gran efecto."</div>
+        </div>
+
+        <div class="testimonial fade-up">
+          <div class="who">Don Miguel — Agricultor local</div>
+          <div class="muted-italic">"Trabajar en suelos sanos y vender en el mercado local fortalece comunidad y reduce transporte innecesario."</div>
+        </div>
+
+        <div class="testimonial grow-in">
+          <div class="who">Chef Lucía — Cocina sostenible</div>
+          <div class="muted-italic">"Reciclar sobras y diseñar menús según temporada inspira creatividad y reduce costos."</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPROMISOS (interactivo, guardado local) -->
+    <section id="compromisos" class="fade-up" aria-labelledby="compromisos-title">
+      <h2 id="compromisos-title">Compromisos</h2>
+      <p class="muted">Comparte un compromiso real y medible. Se guardará localmente y puedes exportarlo.</p>
+
+      <div class="commitments-wrap" style="margin-top:12px">
+        <div>
+          <div class="hero-card commit-form">
+            <label for="commitText" class="small muted">Escribe tu compromiso (mín. 8 caracteres)</label>
+            <textarea id="commitText" placeholder="Ej: Reduciré las compras impulsivas y planificaré 4 comidas a la semana" style="width:100%; min-height:100px; padding:10px; border-radius:8px; border:1px solid rgba(2,6,23,0.06)"></textarea>
+
+            <div style="display:flex; gap:8px; margin-top:8px; align-items:center">
+              <input id="commitName" placeholder="Tu nombre (opcional)" style="padding:10px; border-radius:8px; border:1px solid rgba(2,6,23,0.06); flex:1" />
+              <select id="commitCategory" style="padding:10px; border-radius:8px; border:1px solid rgba(2,6,23,0.06)">
+                <option value="hogar">Hogar</option>
+                <option value="mercado">Compras/mercado</option>
+                <option value="restaurante">Restaurante</option>
+                <option value="comunidad">Comunidad</option>
+              </select>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:center; margin-top:10px">
+              <button class="btn btn-primary" id="addCommit">Agregar compromiso</button>
+              <button class="btn btn-ghost" id="clearCommits">Borrar todos</button>
+              <button class="btn btn-ghost" id="exportCommits">Exportar (.json)</button>
+              <div style="margin-left:auto; font-size:13px; color:var(--muted)"><span id="commitCount">0</span> compromisos</div>
+            </div>
+
+            <small class="muted" style="display:block; margin-top:8px">Tus compromisos se almacenan localmente en este dispositivo. No se envían a servidores.</small>
+          </div>
+        </div>
+
+        <aside>
+          <div class="hero-card" style="padding:12px; margin-bottom:10px">
+            <strong>Compromisos recientes</strong>
+            <div class="muted small" style="margin-top:6px">Inspírate con lo que otros usuarios han prometido.</div>
+          </div>
+
+          <div class="hero-card" style="padding:12px">
+            <div id="commitList" class="commit-list" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS REFLEXIVAS -->
+    <section id="preguntas" class="fade-up" aria-labelledby="preguntas-title">
+      <h2 id="preguntas-title">Preguntas para pensar</h2>
+      <p class="muted">Responde con honestidad y comparte tus reflexiones.</p>
+
+      <div class="questions" style="margin-top:12px">
+        <div class="question grow-in" id="q1" tabindex="0">
+          <h3>¿Cuánta comida tiras cada semana?</h3>
+          <p class="small muted">Observa tu basurero esta semana y apunta cantidades.</p>
+        </div>
+        <div class="question fade-up" id="q2" tabindex="0">
+          <h3>¿Cuánto apoyas al productor local?</h3>
+          <p class="small muted">Piensa en una pequeña acción para vincularte con productores.</p>
+        </div>
+        <div class="question grow-in" id="q3" tabindex="0">
+          <h3>¿Qué receta puedes transformar para usar sobras?</h3>
+          <p class="small muted">Creatividad reduce desperdicio y genera sabor.</p>
+        </div>
+        <div class="question fade-up" id="q4" tabindex="0">
+          <h3>¿Qué te impide comer más plantas esta semana?</h3>
+          <p class="small muted">Identifica barreras y pequeñas soluciones.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="margin-top:18px" role="contentinfo">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+        <div>
+          <strong>Comer Bien</strong>
+          <div class="muted small">© <span id="year"></span> — Concientización sobre alimentación</div>
+        </div>
+        <div>
+          <small class="muted">Fuentes: FAO, OMS, organizaciones locales — Datos ilustrativos y recomendaciones</small>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // Basic init
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Language dictionary (concise, covers main texts)
+    const DICT = {
+      es: {
+        hero_title: 'Comer bien, vivir mejor',
+        hero_sub: 'Alimentos locales, menos desperdicio, más salud. Descubre cómo tus decisiones alimentan el futuro.',
+        btn_recipes: 'Ver recetas',
+        btn_save: 'Guardar',
+        or_title: 'Origen de los alimentos',
+        desp_title: 'Desperdicio de alimentos',
+        nut_title: 'Nutrición sostenible',
+        actions_title: 'Acciones y retos',
+        commitments_title: 'Compromisos',
+        q_title: 'Preguntas para pensar',
+        btn_pledge: 'Me comprometo',
+        commit_placeholder: 'Ej: Reduciré las compras impulsivas y planificaré 4 comidas a la semana',
+        commit_name: 'Tu nombre (opcional)',
+        commit_count_text: 'compromisos',
+        share_challenge: 'Compartir resultado',
+        download_plan: 'Descargar plan semanal'
+      },
+      en: {
+        hero_title: 'Eat Well, Live Better',
+        hero_sub: 'Local food, less waste, more health. Learn how your choices feed the future.',
+        btn_recipes: 'View recipes',
+        btn_save: 'Save',
+        or_title: 'Origin of foods',
+        desp_title: 'Food waste',
+        nut_title: 'Sustainable nutrition',
+        actions_title: 'Actions and challenges',
+        commitments_title: 'Commitments',
+        q_title: 'Questions to think about',
+        btn_pledge: 'I commit',
+        commit_placeholder: 'Eg: I will plan 4 meals a week and avoid impulse buys',
+        commit_name: 'Your name (optional)',
+        commit_count_text: 'commitments',
+        share_challenge: 'Share result',
+        download_plan: 'Download weekly plan'
+      }
+    };
+
+    // Apply translations to key elements
+    function applyTranslations(lang){
+      document.documentElement.lang = lang;
+      localStorage.setItem('cb_lang', lang);
+      const d = DICT[lang] || DICT.es;
+      // replace main textual nodes with data from dictionary if present
+      document.querySelectorAll('[id]').forEach(el=>{
+        // mapping some id keys to dict keys
+      });
+      // simpler targeted updates:
+      document.querySelector('header .logo')?.setAttribute('aria-label', (lang==='en') ? 'Eat Well' : 'Comer Bien');
+      document.querySelectorAll('#pledgeTop').forEach(b=> b.textContent = d.btn_pledge || b.textContent);
+      document.getElementById('commitText').placeholder = d.commit_placeholder;
+      document.getElementById('commitName').placeholder = d.commit_name;
+      document.getElementById('viewRecipes').textContent = d.btn_recipes;
+      document.getElementById('saveRecipe').textContent = d.btn_save;
+      document.getElementById('joinChallenge').textContent = d.btn_pledge || document.getElementById('joinChallenge').textContent;
+      document.getElementById('shareChallenge').textContent = d.share_challenge;
+      document.getElementById('downloadPlan').textContent = d.download_plan;
+      // Language button active state
+      document.getElementById('btnEs').classList.toggle('active', lang === 'es');
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+    }
+
+    // autodetect + saved preference
+    const detected = (navigator.language && navigator.language.startsWith('en')) ? 'en' : 'es';
+    const savedLang = localStorage.getItem('cb_lang') || detected;
+    document.getElementById('btnEs').addEventListener('click', ()=> applyTranslations('es'));
+    document.getElementById('btnEn').addEventListener('click', ()=> applyTranslations('en'));
+    applyTranslations(savedLang);
+
+    // Floating fruits initial positions randomness
+    (function(){
+      const fruits = document.querySelectorAll('.fruit');
+      fruits.forEach((f, i) => {
+        const left = (Math.random()*70)+5;
+        const top = (Math.random()*30)+5;
+        f.style.left = left+'%';
+        f.style.top = top+'%';
+        // slight randomized duration/phase
+        const dur = 5 + Math.random()*4;
+        f.style.animationDuration = dur + 's';
+      });
+    })();
+
+    // IntersectionObserver for reveal animations + seedling growth
+    (function(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(en=>{
+          if(en.isIntersecting){
+            en.target.classList.add('in');
+            // if contains seedling elements, add grow class
+            en.target.querySelectorAll && en.target.querySelectorAll('.seedling').forEach(s => s.classList.add('grow'));
+          }
+        });
+      }, {threshold:0.16});
+      document.querySelectorAll('.fade-up, .grow-in, .card, .stat, .recipe, .testimonial, .question, .commit-item').forEach(el => obs.observe(el));
+    })();
+
+    /* ======================= COMMITMENTS: localStorage, UI ======================= */
+    (function(){
+      const commitText = document.getElementById('commitText');
+      const commitName = document.getElementById('commitName');
+      const commitCategory = document.getElementById('commitCategory');
+      const addBtn = document.getElementById('addCommit');
+      const commitList = document.getElementById('commitList');
+      const commitCount = document.getElementById('commitCount');
+      const clearBtn = document.getElementById('clearCommits');
+      const exportBtn = document.getElementById('exportCommits');
+
+      function uid(){ return 'cb'+Math.random().toString(36).slice(2,9); }
+      function load(){ try{ return JSON.parse(localStorage.getItem('cb_commits')||'[]'); }catch(e){ return []; } }
+      function save(arr){ localStorage.setItem('cb_commits', JSON.stringify(arr)); }
+      function escapeHtml(s){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+      function render(){
+        const arr = load();
+        commitList.innerHTML = '';
+        commitCount.textContent = arr.length;
+        if(arr.length === 0){
+          const d = document.createElement('div'); d.className='muted'; d.textContent = (localStorage.getItem('cb_lang')==='en' ? 'No commitments yet. Be the first!' : 'Aún no hay compromisos. ¡Sé el primero!');
+          commitList.appendChild(d);
+          return;
+        }
+        arr.slice().reverse().forEach(item=>{
+          const node = document.createElement('div');
+          node.className = 'commit-item';
+          node.setAttribute('data-id', item.id);
+          node.innerHTML = `
+            <div style="display:flex; gap:12px; align-items:flex-start">
+              <div style="width:44px; height:44px; border-radius:8px; background:linear-gradient(180deg,#fff7ed,#ffeed6); display:flex; align-items:center; justify-content:center; font-weight:800; color:#6b4226">
+                ${ item.name ? item.name.charAt(0).toUpperCase() : '👤' }
+              </div>
+              <div style="flex:1">
+                <div style="font-weight:800">${escapeHtml(item.text)}</div>
+                <div class="small muted" style="margin-top:6px">${escapeHtml(item.name || (localStorage.getItem('cb_lang')==='en' ? 'Anonymous' : 'Anónimo'))} · ${new Date(item.time).toLocaleString()}</div>
+                <div class="small muted" style="margin-top:6px">Categoría: ${escapeHtml(item.category)}</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px; align-items:end">
+                <button data-id="${item.id}" class="btn-ghost small-delete" style="padding:6px 8px; border-radius:8px; border:1px solid rgba(2,6,23,0.06); cursor:pointer">Eliminar</button>
+              </div>
+            </div>
+          `;
+          commitList.appendChild(node);
+          setTimeout(()=> node.classList.add('show'), 40);
+        });
+        // attach delete events
+        commitList.querySelectorAll('.small-delete').forEach(btn=>{
+          btn.addEventListener('click', ()=>{
+            const id = btn.getAttribute('data-id');
+            let arr = load();
+            arr = arr.filter(x=> x.id !== id);
+            save(arr);
+            render();
+          });
+        });
+      }
+
+      addBtn.addEventListener('click', ()=>{
+        const text = commitText.value.trim();
+        if(text.length < 8){ alert((localStorage.getItem('cb_lang')==='en') ? 'Write a longer commitment (min 8 chars).' : 'Escribe un compromiso más largo (mín. 8 caracteres).'); commitText.focus(); return; }
+        const item = { id: uid(), text, name: commitName.value.trim(), category: commitCategory.value, time: Date.now() };
+        const arr = load();
+        arr.push(item);
+        save(arr);
+        commitText.value = ''; commitName.value = '';
+        render();
+        addBtn.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], {duration:260});
+      });
+
+      clearBtn.addEventListener('click', ()=>{
+        if(confirm((localStorage.getItem('cb_lang')==='en') ? 'Clear all commitments?' : '¿Borrar todos los compromisos?')){
+          localStorage.removeItem('cb_commits'); render();
+        }
+      });
+
+      exportBtn.addEventListener('click', ()=>{
+        const arr = load();
+        const blob = new Blob([JSON.stringify(arr, null, 2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'compromisos_comer_bien.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      });
+
+      // initial render
+      render();
+      // sync on storage
+      window.addEventListener('storage', (e)=> { if(e.key === 'cb_commits') render(); });
+    })();
+
+    /* ========= QUICK PLEDGE PROMPT (adds a commit) ========= */
+    document.getElementById('pledgeTop').addEventListener('click', ()=>{
+      const lang = localStorage.getItem('cb_lang') || (navigator.language && navigator.language.startsWith('en') ? 'en' : 'es');
+      const promptText = (lang === 'en') ? 'Write your quick commitment (e.g. I will plan 4 meals a week):' : 'Escribe tu compromiso rápido (ej: Planificaré 4 comidas a la semana):';
+      const text = prompt(promptText);
+      if(text && text.trim().length > 6){
+        const arr = JSON.parse(localStorage.getItem('cb_commits') || '[]');
+        arr.push({ id:'cb'+Math.random().toString(36).slice(2,9), text:text.trim(), name: (lang==='en' ? 'Web user' : 'Usuario web'), category:'quick', time: Date.now() });
+        localStorage.setItem('cb_commits', JSON.stringify(arr));
+        alert((lang === 'en') ? 'Thanks! Commitment added.' : '¡Gracias! Compromiso agregado.');
+        // soft refresh commit list by dispatching storage event (some browsers ignore same-tab)
+        try{ window.dispatchEvent(new Event('storage')); }catch(e){}
+        setTimeout(()=> { location.hash = '#compromisos'; }, 220);
+      }
+    });
+
+    /* ========== ACTIONS: share, download simple plan ========== */
+    document.getElementById('shareChallenge').addEventListener('click', ()=>{
+      const lang = localStorage.getItem('cb_lang') || (navigator.language && navigator.language.startsWith('en') ? 'en' : 'es');
+      const text = (lang === 'en') ? 'I committed to reduce food waste. Join me!' : 'Me comprometí a reducir el desperdicio de comida. ¡Únete!';
+      if(navigator.share){
+        navigator.share({title: 'Comer Bien', text, url: location.href}).catch(()=> alert((lang === 'en') ? 'Share cancelled' : 'Compartir cancelado'));
+      } else {
+        navigator.clipboard.writeText(text + ' ' + location.href).then(()=> alert((lang === 'en') ? 'Share text copied' : 'Texto copiado para compartir'));
+      }
+    });
+
+    document.getElementById('downloadPlan').addEventListener('click', ()=>{
+      const lang = localStorage.getItem('cb_lang') || (navigator.language && navigator.language.startsWith('en') ? 'en' : 'es');
+      const content = (lang === 'en') ? 'Weekly sustainable meal plan:\nMon: Veg + grains...\nTue: ...' : 'Plan semanal sostenible:\nLun: Verduras + granos...\nMar: ...';
+      const blob = new Blob([content], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = (lang==='en' ? 'sustainable_plan.txt' : 'plan_semanal.txt'); document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // Save recipe simulation
+    document.getElementById('saveRecipe').addEventListener('click', ()=> {
+      alert((localStorage.getItem('cb_lang')==='en') ? 'Recipe saved to your browser.' : 'Receta guardada en tu navegador.');
+    });
+
+    // View recipes scroll
+    document.getElementById('viewRecipes').addEventListener('click', ()=> {
+      document.getElementById('nutricion').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Keyboard quick toggle L for language
+    window.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase() === 'l'){
+        const current = localStorage.getItem('cb_lang') || (navigator.language && navigator.language.startsWith('en') ? 'en' : 'es');
+        const next = current === 'es' ? 'en' : 'es';
+        applySelectedLang(next);
+        alert((next==='en') ? 'Language: English' : 'Idioma: Español');
+      }
+    });
+
+    // helper to apply selected lang and store
+    function applySelectedLang(lang){
+      localStorage.setItem('cb_lang', lang);
+      applyTranslations(lang);
+    }
+
+    // initialize language setting on load
+    (function initLang(){
+      const saved = localStorage.getItem('cb_lang');
+      const detected = (navigator.language && navigator.language.startsWith('en')) ? 'en' : 'es';
+      const use = saved || detected;
+      applySelectedLang(use);
+    })();
+
+    // subtle randomness for fruits positions on resize
+    window.addEventListener('resize', ()=> {
+      document.querySelectorAll('.fruit').forEach((f)=>{
+        const left = (Math.random()*70)+5;
+        const top = (Math.random()*30)+5;
+        f.style.left = left+'%';
+        f.style.top = top+'%';
+      });
+    });
+
+    // make seedling elements grow when scrolled into view (some seedling elements could be added in content)
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.querySelectorAll('.seedling').forEach(s => {
+        // if already visible, add grow
+        const r = s.getBoundingClientRect();
+        if(r.top < window.innerHeight) s.classList.add('grow');
+      });
+    });
+  </script>
+</body>
+</html>
